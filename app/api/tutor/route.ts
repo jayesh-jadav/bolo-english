@@ -26,7 +26,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const body = (await req.json()) as { lang?: string; messages?: ChatMessage[] };
+  let body: { lang?: string; messages?: ChatMessage[] };
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "invalid_json" }, { status: 400 });
+  }
+
   const lang = body.lang === "hi" ? "hi" : "gu";
   const messages = (body.messages ?? [])
     .filter(
@@ -41,45 +47,52 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "invalid_messages" }, { status: 400 });
   }
 
-  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
-    systemInstruction: SYSTEM_PROMPTS[lang],
-  });
+  try {
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    const model = genAI.getGenerativeModel({
+      model: "gemini-1.5-flash",
+      systemInstruction: SYSTEM_PROMPTS[lang],
+    });
 
-  // Convert messages to Gemini history format (all except last user message)
-  const history = messages.slice(0, -1).map((m) => ({
-    role: m.role === "assistant" ? "model" : "user",
-    parts: [{ text: m.content }],
-  }));
+    // Convert messages to Gemini history format (all except last user message)
+    const history = messages.slice(0, -1).map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
 
-  const lastUserMessage = messages[messages.length - 1].content;
+    const lastUserMessage = messages[messages.length - 1].content;
+    const chat = model.startChat({ history });
 
-  const chat = model.startChat({ history });
-
-  const encoder = new TextEncoder();
-  const readable = new ReadableStream({
-    async start(controller) {
-      try {
-        const result = await chat.sendMessageStream(lastUserMessage);
-        for await (const chunk of result.stream) {
-          const text = chunk.text();
-          if (text) {
-            controller.enqueue(encoder.encode(text));
+    const encoder = new TextEncoder();
+    const readable = new ReadableStream({
+      async start(controller) {
+        try {
+          const result = await chat.sendMessageStream(lastUserMessage);
+          for await (const chunk of result.stream) {
+            const text = chunk.text();
+            if (text) {
+              controller.enqueue(encoder.encode(text));
+            }
           }
+          controller.close();
+        } catch (err) {
+          console.error("tutor stream error:", err);
+          controller.error(err);
         }
-        controller.close();
-      } catch (err) {
-        console.error("tutor stream error:", err);
-        controller.error(err);
-      }
-    },
-  });
+      },
+    });
 
-  return new Response(readable, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-  });
+    return new Response(readable, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  } catch (err) {
+    console.error("tutor route error:", err);
+    return Response.json(
+      { error: "internal_error", detail: err instanceof Error ? err.message : String(err) },
+      { status: 500 },
+    );
+  }
 }
