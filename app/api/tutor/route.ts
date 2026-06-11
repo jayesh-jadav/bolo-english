@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -19,7 +19,7 @@ The learner is an absolute beginner — avoid grammar jargon; if a grammar term 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export async function POST(req: NextRequest) {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     return Response.json(
       { error: "missing_api_key" },
       { status: 503 },
@@ -41,36 +41,38 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "invalid_messages" }, { status: 400 });
   }
 
-  const client = new Anthropic();
-
-  const stream = client.messages.stream({
-    model: "claude-opus-4-8",
-    max_tokens: 2048,
-    thinking: { type: "adaptive" },
-    system: [
-      {
-        type: "text",
-        text: SYSTEM_PROMPTS[lang],
-        cache_control: { type: "ephemeral" },
-      },
-    ],
-    messages,
+  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+  const model = genAI.getGenerativeModel({
+    model: "gemini-1.5-flash",
+    systemInstruction: SYSTEM_PROMPTS[lang],
   });
+
+  // Convert messages to Gemini history format (all except last user message)
+  const history = messages.slice(0, -1).map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
+  }));
+
+  const lastUserMessage = messages[messages.length - 1].content;
+
+  const chat = model.startChat({ history });
 
   const encoder = new TextEncoder();
   const readable = new ReadableStream({
-    start(controller) {
-      stream.on("text", (delta) => {
-        controller.enqueue(encoder.encode(delta));
-      });
-      stream.on("end", () => controller.close());
-      stream.on("error", (err) => {
+    async start(controller) {
+      try {
+        const result = await chat.sendMessageStream(lastUserMessage);
+        for await (const chunk of result.stream) {
+          const text = chunk.text();
+          if (text) {
+            controller.enqueue(encoder.encode(text));
+          }
+        }
+        controller.close();
+      } catch (err) {
         console.error("tutor stream error:", err);
         controller.error(err);
-      });
-    },
-    cancel() {
-      stream.abort();
+      }
     },
   });
 

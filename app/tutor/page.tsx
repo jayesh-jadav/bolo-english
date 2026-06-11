@@ -7,8 +7,8 @@ import { useLanguage } from "@/components/LanguageContext";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const NO_KEY_MESSAGE: Record<string, string> = {
-  gu: "AI શિક્ષક હજી સેટ થયો નથી. સર્વર પર ANTHROPIC_API_KEY ઉમેરો અને ફરી પ્રયત્ન કરો.",
-  hi: "AI शिक्षक अभी सेट नहीं हुआ है। सर्वर पर ANTHROPIC_API_KEY जोड़ें और फिर कोशिश करें।",
+  gu: "AI શિક્ષક હજી સેટ થયો નથી. સર્વર પર GEMINI_API_KEY ઉમેરો અને ફરી પ્રયત્ન કરો.",
+  hi: "AI शिक्षक अभी सेट नहीं हुआ है। सर्वर पर GEMINI_API_KEY जोड़ें और फिर कोशिश करें।",
 };
 
 const ERROR_MESSAGE: Record<string, string> = {
