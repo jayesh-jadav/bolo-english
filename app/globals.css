@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-primary: #4f46e5;
+  --color-primary-soft: #818cf8;
+  --color-cta: #22c55e;
+  --color-cta-dark: #16a34a;
+  --color-bg: #eef2ff;
+  --color-ink: #312e81;
+  --color-card: #ffffff;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-heading: var(--font-baloo), "Baloo 2", system-ui, sans-serif;
+  --font-body: var(--font-nunito), "Nunito", system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-clay: 1.5rem;
+
+  --shadow-clay: 0 8px 16px -4px rgb(79 70 229 / 0.18),
+    inset 0 -4px 8px rgb(79 70 229 / 0.08), inset 0 4px 8px rgb(255 255 255 / 0.9);
+  --shadow-clay-sm: 0 4px 10px -2px rgb(79 70 229 / 0.15),
+    inset 0 -2px 4px rgb(79 70 229 / 0.06), inset 0 2px 4px rgb(255 255 255 / 0.8);
+  --shadow-clay-green: 0 8px 16px -4px rgb(34 197 94 / 0.3),
+    inset 0 -4px 8px rgb(22 101 52 / 0.2), inset 0 4px 8px rgb(255 255 255 / 0.35);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.clay-card {
+  background: var(--color-card);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 3px solid rgb(255 255 255 / 0.9);
+}
+
+.clay-btn {
+  border-radius: 9999px;
+  box-shadow: var(--shadow-clay-sm);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out,
+    background-color 200ms ease-out;
+  cursor: pointer;
+}
+
+.clay-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 4px -2px rgb(79 70 229 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay-btn,
+  .clay-btn:active {
+    transition: none;
+    transform: none;
+  }
 }

@@ -1,65 +1,78 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { categories } from "@/lib/lessons";
+import { ui } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageContext";
+import CategoryIcon from "@/components/CategoryIcon";
+
+export default function HomePage() {
+  const { lang } = useLanguage();
+  const t = ui[lang];
+  const [scores, setScores] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const saved: Record<string, number> = {};
+    for (const c of categories) {
+      const v = localStorage.getItem(`bolo-score-${c.slug}`);
+      if (v) saved[c.slug] = Number(v);
+    }
+    setScores(saved);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div>
+      <section className="mb-10 text-center">
+        <h1 className="font-heading text-4xl font-bold text-primary sm:text-5xl">
+          Bolo<span className="text-cta">English</span>
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-ink/80">
+          {t.tagline}
+        </p>
+      </section>
+
+      <section
+        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        aria-label={t.lessons}
+      >
+        {categories.map((c) => (
+          <div key={c.slug} className="clay-card flex flex-col gap-4 p-6">
+            <div className="flex items-center gap-3">
+              <span className="clay-btn inline-flex rounded-2xl bg-primary-soft/20 p-3 text-primary">
+                <CategoryIcon icon={c.icon} />
+              </span>
+              <div>
+                <h2 className="font-heading text-xl font-bold">{c.title[lang]}</h2>
+                <p className="text-sm font-semibold text-ink/60">
+                  {c.title.en} · {c.items.length} {t.card}
+                </p>
+              </div>
+            </div>
+
+            {scores[c.slug] !== undefined && (
+              <p className="text-sm font-bold text-cta-dark">
+                {t.bestScore}: {scores[c.slug]}/{c.items.length}
+              </p>
+            )}
+
+            <div className="mt-auto flex gap-2">
+              <Link
+                href={`/learn/${c.slug}`}
+                className="clay-btn flex-1 bg-primary px-4 py-2.5 text-center font-bold text-white hover:bg-primary/90"
+              >
+                {t.startLearning}
+              </Link>
+              <Link
+                href={`/quiz/${c.slug}`}
+                className="clay-btn flex-1 bg-cta px-4 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
+              >
+                {t.takeQuiz}
+              </Link>
+            </div>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
