@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito, Noto_Sans_Gujarati, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
+import { LevelProvider } from "@/components/LevelContext";
 import NavBar from "@/components/NavBar";
 
 const baloo = Baloo_2({
@@ -48,8 +49,10 @@ export default function RootLayout({
         className={`${baloo.variable} ${nunito.variable} ${gujarati.variable} ${devanagari.variable} antialiased min-h-screen`}
       >
         <LanguageProvider>
-          <NavBar />
-          <main className="mx-auto max-w-5xl px-4 pb-16 pt-24">{children}</main>
+          <LevelProvider>
+            <NavBar />
+            <main className="mx-auto max-w-5xl px-4 pb-16 pt-24">{children}</main>
+          </LevelProvider>
         </LanguageProvider>
       </body>
     </html>

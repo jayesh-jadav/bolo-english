@@ -4,8 +4,12 @@ import Link from "next/link";
 import { use, useState } from "react";
 import { notFound } from "next/navigation";
 import { getCategory } from "@/lib/lessons";
+import { useLessonItems } from "@/lib/useLessonItems";
 import { ui } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageContext";
+import { useLevel } from "@/components/LevelContext";
+import { loadProfile, getProgress, getPace, adaptiveCount } from "@/lib/skill";
+import { levelLabel, levelEmoji, type Level } from "@/lib/levels";
 import SpeakButton from "@/components/SpeakButton";
 
 export default function LearnPage({
@@ -16,24 +20,61 @@ export default function LearnPage({
   const { category } = use(params);
   const cat = getCategory(category);
   const { lang } = useLanguage();
+  const { choice } = useLevel();
   const t = ui[lang];
   const [index, setIndex] = useState(0);
+  const [profile] = useState(() => loadProfile());
+
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "beginner");
+  const count = adaptiveCount(getPace(profile));
+  const { items, loading, reload } = useLessonItems(cat, level, count);
 
   if (!cat) notFound();
 
-  const item = cat.items[index];
+  if (loading || !items.length) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <h1 className="mb-6 font-heading text-2xl font-bold text-primary sm:text-3xl">
+          {cat.title[lang]}
+        </h1>
+        <div className="clay-card flex flex-col items-center gap-4 p-12 text-center">
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary-soft border-t-primary" />
+          <p className="font-bold text-ink/60">{t.generating}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const safeIndex = Math.min(index, items.length - 1);
+  const item = items[safeIndex];
   const say = lang === "gu" ? item.sayGu : item.sayHi;
   const meaning = lang === "gu" ? item.gu : item.hi;
 
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
-          {cat.title[lang]}
-        </h1>
-        <p className="font-bold text-ink/60" aria-live="polite">
-          {t.card} {index + 1} {t.of} {cat.items.length}
-        </p>
+        <div className="flex items-center gap-2">
+          <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
+            {cat.title[lang]}
+          </h1>
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft/20 px-2.5 py-1 text-xs font-bold text-primary">
+            {levelEmoji[level]} {levelLabel[level][lang]}
+          </span>
+        </div>
+        <div className="flex items-center gap-3">
+          <p className="font-bold text-ink/60" aria-live="polite">
+            {t.card} {safeIndex + 1} {t.of} {items.length}
+          </p>
+          <button
+            onClick={() => {
+              setIndex(0);
+              reload();
+            }}
+            className="clay-btn bg-white px-3 py-1.5 text-sm font-bold text-primary hover:bg-primary-soft/20"
+          >
+            ↻ {t.newSet}
+          </button>
+        </div>
       </div>
 
       <div className="clay-card p-8 text-center">
@@ -73,15 +114,15 @@ export default function LearnPage({
       <div className="mt-6 flex items-center justify-between gap-3">
         <button
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          disabled={index === 0}
+          disabled={safeIndex === 0}
           className="clay-btn bg-white px-6 py-3 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           ← {t.previous}
         </button>
 
-        {index < cat.items.length - 1 ? (
+        {safeIndex < items.length - 1 ? (
           <button
-            onClick={() => setIndex((i) => Math.min(cat.items.length - 1, i + 1))}
+            onClick={() => setIndex((i) => Math.min(items.length - 1, i + 1))}
             className="clay-btn bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
           >
             {t.next} →

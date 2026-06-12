@@ -1,11 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useMemo, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import { getCategory, type WordItem } from "@/lib/lessons";
+import { useLessonItems } from "@/lib/useLessonItems";
 import { ui } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageContext";
+import { useLevel } from "@/components/LevelContext";
+import {
+  loadProfile,
+  getProgress,
+  getPace,
+  adaptiveCount,
+  recordQuiz,
+  type RecordResult,
+} from "@/lib/skill";
+import { levelLabel, levelEmoji, type Level } from "@/lib/levels";
 import SpeakButton from "@/components/SpeakButton";
 
 type Question = {
@@ -30,6 +41,7 @@ export default function QuizPage({
   const { category } = use(params);
   const cat = getCategory(category);
   const { lang } = useLanguage();
+  const { choice } = useLevel();
   const t = ui[lang];
 
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -37,8 +49,12 @@ export default function QuizPage({
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
+  const [result, setResult] = useState<RecordResult | null>(null);
+  const [profile, setProfile] = useState(() => loadProfile());
 
-  const items = useMemo(() => cat?.items ?? [], [cat]);
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "beginner");
+  const count = adaptiveCount(getPace(profile));
+  const { items, loading, reload } = useLessonItems(cat, level, count);
 
   useEffect(() => {
     if (!items.length) return;
@@ -50,7 +66,20 @@ export default function QuizPage({
   }, [items]);
 
   if (!cat) notFound();
-  if (!questions.length) return null;
+
+  if (loading || !questions.length) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <h1 className="mb-6 font-heading text-2xl font-bold text-primary sm:text-3xl">
+          {t.quiz}: {cat.title[lang]}
+        </h1>
+        <div className="clay-card flex flex-col items-center gap-4 p-12 text-center">
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary-soft border-t-primary" />
+          <p className="font-bold text-ink/60">{t.generating}</p>
+        </div>
+      </div>
+    );
+  }
 
   const q = questions[index];
   const promptText = lang === "gu" ? q.prompt.gu : q.prompt.hi;
@@ -68,6 +97,8 @@ export default function QuizPage({
       if (finalScore > prev) {
         localStorage.setItem(`bolo-score-${cat.slug}`, String(finalScore));
       }
+      // Feed the result into the adaptive engine — it decides level changes.
+      setResult(recordQuiz(cat.slug, level, finalScore, questions.length));
       setDone(true);
     } else {
       setIndex((i) => i + 1);
@@ -76,11 +107,15 @@ export default function QuizPage({
   };
 
   const restart = () => {
-    setQuestions((qs) => shuffle(qs).map((q) => ({ ...q, options: shuffle(q.options) })));
     setIndex(0);
     setPicked(null);
     setScore(0);
     setDone(false);
+    setResult(null);
+    // Adopt any level change the engine just made, then pull a brand-new set
+    // so every attempt is different (and at the new level after a level-up).
+    setProfile(loadProfile());
+    reload();
   };
 
   if (done) {
@@ -91,12 +126,38 @@ export default function QuizPage({
           <p className="my-4 font-heading text-6xl font-bold text-cta">
             {score}/{questions.length}
           </p>
+          {result && (
+            <p className="text-sm font-bold text-ink/60">
+              {t.accuracy}: {result.accuracy}%
+            </p>
+          )}
+
+          {/* Adaptive feedback — the engine moved the learner up or down. */}
+          {result?.leveledUp && (
+            <div className="mt-4 rounded-2xl bg-cta/10 p-4">
+              <p className="font-heading text-lg font-bold text-cta-dark">
+                {t.levelUpMsg}
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink/70">
+                {levelEmoji[result.level]} {levelLabel[result.level][lang]}
+              </p>
+            </div>
+          )}
+          {result?.leveledDown && (
+            <div className="mt-4 rounded-2xl bg-primary-soft/20 p-4">
+              <p className="font-bold text-primary">{t.levelDownMsg}</p>
+              <p className="mt-1 text-sm font-bold text-ink/70">
+                {levelEmoji[result.level]} {levelLabel[result.level][lang]}
+              </p>
+            </div>
+          )}
+
           <div className="mt-6 flex flex-col gap-3">
             <button
               onClick={restart}
               className="clay-btn bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
             >
-              {t.tryAgain}
+              {result?.leveledUp ? t.nextLevelQuiz : t.tryAgain}
             </button>
             <Link
               href="/"
@@ -112,10 +173,15 @@ export default function QuizPage({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
-          {t.quiz}: {cat.title[lang]}
-        </h1>
+      <div className="mb-6 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
+            {t.quiz}: {cat.title[lang]}
+          </h1>
+          <span className="hidden items-center gap-1 rounded-full bg-primary-soft/20 px-2.5 py-1 text-xs font-bold text-primary sm:inline-flex">
+            {levelEmoji[level]} {levelLabel[level][lang]}
+          </span>
+        </div>
         <p className="font-bold text-ink/60" aria-live="polite">
           {index + 1} {t.of} {questions.length}
         </p>

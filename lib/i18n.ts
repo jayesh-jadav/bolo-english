@@ -29,6 +29,27 @@ type UIStrings = {
   thinking: string;
   whichWordMeans: string;
   bestScore: string;
+  generating: string;
+  newSet: string;
+  yourLevel: string;
+  auto: string;
+  autoHint: string;
+  mastery: string;
+  mastered: string;
+  recommendTitle: string;
+  recommendBody: string;
+  practiceNow: string;
+  paceFast: string;
+  paceSteady: string;
+  paceCareful: string;
+  paceHintFast: string;
+  paceHintSteady: string;
+  paceHintCareful: string;
+  levelUpMsg: string;
+  levelDownMsg: string;
+  nextLevelQuiz: string;
+  accuracy: string;
+  yourProgress: string;
 };
 
 export const ui: Record<Lang, UIStrings> = {
@@ -62,6 +83,27 @@ export const ui: Record<Lang, UIStrings> = {
     thinking: "વિચારી રહ્યો છું...",
     whichWordMeans: "આ શબ્દનો અંગ્રેજી અર્થ શું?",
     bestScore: "શ્રેષ્ઠ સ્કોર",
+    generating: "નવો પાઠ તૈયાર થઈ રહ્યો છે...",
+    newSet: "નવા શબ્દો",
+    yourLevel: "તમારું સ્તર",
+    auto: "ઑટો ✨",
+    autoHint: "દરેક વિષય તમારી ક્ષમતા પ્રમાણે",
+    mastery: "નિપુણતા",
+    mastered: "નિપુણ ✅",
+    recommendTitle: "તમારા માટે સૂચન",
+    recommendBody: "આ વિષય પર અભ્યાસ કરો — તમારે અહીં વધુ મહેનતની જરૂર છે.",
+    practiceNow: "હમણાં અભ્યાસ કરો",
+    paceFast: "ઝડપી શીખનાર 🚀",
+    paceSteady: "સ્થિર શીખનાર 🎯",
+    paceCareful: "ધ્યાનથી શીખનાર 🐢",
+    paceHintFast: "તમે ઝડપથી શીખો છો — મોટા પાઠ આપ્યા છે.",
+    paceHintSteady: "સારી ગતિ — સંતુલિત પાઠ.",
+    paceHintCareful: "કોઈ ઉતાવળ નહીં — નાના પાઠ, વધુ અભ્યાસ.",
+    levelUpMsg: "વાહ! તમે આગળના સ્તરે પહોંચ્યા! 🎉",
+    levelDownMsg: "ચિંતા નહીં — થોડું સરળ સ્તર આપ્યું, ફરી પ્રયત્ન કરો.",
+    nextLevelQuiz: "આગળના સ્તરની ક્વિઝ",
+    accuracy: "ચોકસાઈ",
+    yourProgress: "તમારી પ્રગતિ",
   },
   hi: {
     appName: "Bolo English",
@@ -93,5 +135,26 @@ export const ui: Record<Lang, UIStrings> = {
     thinking: "सोच रहा हूँ...",
     whichWordMeans: "इस शब्द का अंग्रेज़ी अर्थ क्या है?",
     bestScore: "सर्वश्रेष्ठ स्कोर",
+    generating: "नया पाठ तैयार हो रहा है...",
+    newSet: "नए शब्द",
+    yourLevel: "आपका स्तर",
+    auto: "ऑटो ✨",
+    autoHint: "हर विषय आपकी क्षमता के अनुसार",
+    mastery: "महारत",
+    mastered: "निपुण ✅",
+    recommendTitle: "आपके लिए सुझाव",
+    recommendBody: "इस विषय पर अभ्यास करें — यहाँ आपको थोड़ी और मेहनत चाहिए।",
+    practiceNow: "अभी अभ्यास करें",
+    paceFast: "तेज़ सीखने वाले 🚀",
+    paceSteady: "स्थिर सीखने वाले 🎯",
+    paceCareful: "ध्यान से सीखने वाले 🐢",
+    paceHintFast: "आप तेज़ी से सीखते हैं — बड़े पाठ दिए हैं।",
+    paceHintSteady: "अच्छी गति — संतुलित पाठ।",
+    paceHintCareful: "कोई जल्दी नहीं — छोटे पाठ, ज़्यादा अभ्यास।",
+    levelUpMsg: "वाह! आप अगले स्तर पर पहुँच गए! 🎉",
+    levelDownMsg: "कोई बात नहीं — थोड़ा आसान स्तर दिया, फिर कोशिश करें।",
+    nextLevelQuiz: "अगले स्तर की क्विज़",
+    accuracy: "सटीकता",
+    yourProgress: "आपकी प्रगति",
   },
 };
