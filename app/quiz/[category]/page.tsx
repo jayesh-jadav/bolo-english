@@ -16,6 +16,7 @@ import {
   recordQuiz,
   type RecordResult,
 } from "@/lib/skill";
+import { recordActivity, quizXp, type Badge } from "@/lib/gamification";
 import { levelLabel, levelEmoji, type Level } from "@/lib/levels";
 import SpeakButton from "@/components/SpeakButton";
 
@@ -50,9 +51,11 @@ export default function QuizPage({
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const [result, setResult] = useState<RecordResult | null>(null);
+  const [earnedXp, setEarnedXp] = useState(0);
+  const [newBadges, setNewBadges] = useState<Badge[]>([]);
   const [profile, setProfile] = useState(() => loadProfile());
 
-  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "beginner");
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "prekg");
   const count = adaptiveCount(getPace(profile));
   const { items, loading, reload } = useLessonItems(cat, level, count);
 
@@ -99,6 +102,11 @@ export default function QuizPage({
       }
       // Feed the result into the adaptive engine — it decides level changes.
       setResult(recordQuiz(cat.slug, level, finalScore, questions.length));
+      // Reward XP + advance the day streak; surface any unlocked badges.
+      const xp = quizXp(finalScore, questions.length);
+      const activity = recordActivity(xp);
+      setEarnedXp(xp);
+      setNewBadges(activity.newBadges);
       setDone(true);
     } else {
       setIndex((i) => i + 1);
@@ -112,6 +120,8 @@ export default function QuizPage({
     setScore(0);
     setDone(false);
     setResult(null);
+    setEarnedXp(0);
+    setNewBadges([]);
     // Adopt any level change the engine just made, then pull a brand-new set
     // so every attempt is different (and at the new level after a level-up).
     setProfile(loadProfile());
@@ -130,6 +140,24 @@ export default function QuizPage({
             <p className="text-sm font-bold text-ink/60">
               {t.accuracy}: {result.accuracy}%
             </p>
+          )}
+          {earnedXp > 0 && (
+            <p className="mt-2 font-heading text-xl font-bold text-cta-dark">+{earnedXp} {t.xp}</p>
+          )}
+
+          {/* Badge unlocks */}
+          {newBadges.length > 0 && (
+            <div className="mt-4 rounded-2xl bg-cta/10 p-4">
+              <p className="text-sm font-bold uppercase tracking-wide text-cta-dark">{t.badgeEarned}</p>
+              <div className="mt-2 flex flex-wrap justify-center gap-3">
+                {newBadges.map((b) => (
+                  <div key={b.id} className="flex flex-col items-center">
+                    <span className="text-3xl" aria-hidden="true">{b.emoji}</span>
+                    <span className="text-xs font-bold text-ink/70">{b.title[lang]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {/* Adaptive feedback — the engine moved the learner up or down. */}
@@ -161,7 +189,7 @@ export default function QuizPage({
             </button>
             <Link
               href="/"
-              className="clay-btn bg-white px-6 py-3 font-bold text-ink hover:bg-primary-soft/20"
+              className="clay-btn bg-card px-6 py-3 font-bold text-ink hover:bg-primary-soft/20"
             >
               {t.backToHome}
             </Link>
@@ -197,11 +225,11 @@ export default function QuizPage({
           {q.options.map((opt) => {
             const isCorrect = opt.en === q.prompt.en;
             const isPicked = picked === opt.en;
-            let cls = "bg-white text-ink hover:bg-primary-soft/20";
+            let cls = "bg-card text-ink hover:bg-primary-soft/20";
             if (picked) {
               if (isCorrect) cls = "bg-cta text-white shadow-clay-green";
               else if (isPicked) cls = "bg-red-500 text-white";
-              else cls = "bg-white text-ink/40";
+              else cls = "bg-card text-ink/40";
             }
             return (
               <button

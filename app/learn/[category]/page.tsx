@@ -10,7 +10,19 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useLevel } from "@/components/LevelContext";
 import { loadProfile, getProgress, getPace, adaptiveCount } from "@/lib/skill";
 import { levelLabel, levelEmoji, type Level } from "@/lib/levels";
-import SpeakButton from "@/components/SpeakButton";
+import ReadCard from "@/components/skills/ReadCard";
+import ListenCard from "@/components/skills/ListenCard";
+import SpeakCard from "@/components/skills/SpeakCard";
+import WriteCard from "@/components/skills/WriteCard";
+
+type Skill = "read" | "listen" | "speak" | "write";
+
+const SKILLS: { key: Skill; emoji: string }[] = [
+  { key: "read", emoji: "📖" },
+  { key: "listen", emoji: "👂" },
+  { key: "speak", emoji: "🗣️" },
+  { key: "write", emoji: "✍️" },
+];
 
 export default function LearnPage({
   params,
@@ -23,9 +35,10 @@ export default function LearnPage({
   const { choice } = useLevel();
   const t = ui[lang];
   const [index, setIndex] = useState(0);
+  const [skill, setSkill] = useState<Skill>("read");
   const [profile] = useState(() => loadProfile());
 
-  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "beginner");
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "prekg");
   const count = adaptiveCount(getPace(profile));
   const { items, loading, reload } = useLessonItems(cat, level, count);
 
@@ -47,12 +60,17 @@ export default function LearnPage({
 
   const safeIndex = Math.min(index, items.length - 1);
   const item = items[safeIndex];
-  const say = lang === "gu" ? item.sayGu : item.sayHi;
-  const meaning = lang === "gu" ? item.gu : item.hi;
+
+  const skillLabel: Record<Skill, string> = {
+    read: t.skillRead,
+    listen: t.skillListen,
+    speak: t.skillSpeak,
+    write: t.skillWrite,
+  };
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
             {cat.title[lang]}
@@ -70,52 +88,44 @@ export default function LearnPage({
               setIndex(0);
               reload();
             }}
-            className="clay-btn bg-white px-3 py-1.5 text-sm font-bold text-primary hover:bg-primary-soft/20"
+            className="clay-btn bg-card px-3 py-1.5 text-sm font-bold text-primary hover:bg-primary-soft/20"
           >
             ↻ {t.newSet}
           </button>
         </div>
       </div>
 
-      <div className="clay-card p-8 text-center">
-        <p className="font-heading text-4xl font-bold text-primary sm:text-5xl">
-          {item.en}
-        </p>
+      {/* Skill mode tabs */}
+      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label={t.practice}>
+        {SKILLS.map((s) => (
+          <button
+            key={s.key}
+            onClick={() => setSkill(s.key)}
+            aria-pressed={skill === s.key}
+            className={`clay-btn px-4 py-2 text-sm font-bold ${
+              skill === s.key
+                ? "bg-primary text-white"
+                : "bg-card text-ink hover:bg-primary-soft/20"
+            }`}
+          >
+            {s.emoji} {skillLabel[s.key]}
+          </button>
+        ))}
+      </div>
 
-        <div className="mt-6 grid gap-4 text-left sm:grid-cols-2">
-          <div className="rounded-2xl bg-bg p-4">
-            <p className="text-sm font-bold uppercase tracking-wide text-ink/50">
-              {t.meaning}
-            </p>
-            <p className="mt-1 text-2xl font-bold">{meaning}</p>
-          </div>
-          <div className="rounded-2xl bg-bg p-4">
-            <p className="text-sm font-bold uppercase tracking-wide text-ink/50">
-              {t.howToSay}
-            </p>
-            <p className="mt-1 text-2xl font-bold">{say}</p>
-          </div>
-        </div>
-
-        {item.example && (
-          <div className="mt-4 rounded-2xl bg-cta/10 p-4 text-left">
-            <p className="text-sm font-bold uppercase tracking-wide text-cta-dark">
-              {t.example}
-            </p>
-            <p className="mt-1 text-lg font-semibold">{item.example}</p>
-          </div>
-        )}
-
-        <div className="mt-6 flex justify-center">
-          <SpeakButton text={item.en} label={t.listen} />
-        </div>
+      <div className="clay-card p-8">
+        {/* key remounts the activity on card/skill change so its state resets */}
+        {skill === "read" && <ReadCard key={`r${safeIndex}`} item={item} lang={lang} t={t} />}
+        {skill === "listen" && <ListenCard key={`l${safeIndex}`} item={item} lang={lang} t={t} />}
+        {skill === "speak" && <SpeakCard key={`s${safeIndex}`} item={item} lang={lang} t={t} />}
+        {skill === "write" && <WriteCard key={`w${safeIndex}`} item={item} lang={lang} t={t} />}
       </div>
 
       <div className="mt-6 flex items-center justify-between gap-3">
         <button
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={safeIndex === 0}
-          className="clay-btn bg-white px-6 py-3 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="clay-btn bg-card px-6 py-3 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           ← {t.previous}
         </button>

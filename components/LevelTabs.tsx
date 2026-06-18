@@ -18,13 +18,13 @@ export default function LevelTabs() {
     <div
       className="flex flex-wrap items-center justify-center gap-2"
       role="group"
-      aria-label={t.yourLevel}
+      aria-label={t.yourStage}
     >
       <button
         onClick={() => setChoice(null)}
         aria-pressed={choice === null}
         className={`${base} ${
-          choice === null ? "bg-cta text-white shadow-clay-green" : "bg-white text-ink hover:bg-primary-soft/20"
+          choice === null ? "bg-cta text-white shadow-clay-green" : "bg-card text-ink hover:bg-primary-soft/20"
         }`}
       >
         {t.auto}
@@ -35,7 +35,7 @@ export default function LevelTabs() {
           onClick={() => setChoice(lv)}
           aria-pressed={choice === lv}
           className={`${base} ${
-            choice === lv ? "bg-primary text-white" : "bg-white text-ink hover:bg-primary-soft/20"
+            choice === lv ? "bg-primary text-white" : "bg-card text-ink hover:bg-primary-soft/20"
           }`}
         >
           {levelEmoji[lv]} {levelLabel[lv][lang]}

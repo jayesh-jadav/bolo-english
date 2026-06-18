@@ -5,167 +5,283 @@ import { useEffect, useState } from "react";
 import { categories } from "@/lib/lessons";
 import { ui } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageContext";
-import { useLevel } from "@/components/LevelContext";
-import CategoryIcon from "@/components/CategoryIcon";
-import LevelTabs from "@/components/LevelTabs";
-import { levelLabel, levelEmoji, type Level } from "@/lib/levels";
+import RingProgress from "@/components/RingProgress";
 import {
   loadProfile,
-  getProgress,
   masteryPercent,
-  getPace,
   getRecommendation,
+  isOnboarded,
   type Profile,
 } from "@/lib/skill";
+import {
+  loadGame,
+  rankFor,
+  xpToday,
+  recentDays,
+  earnedBadges,
+  type GameState,
+} from "@/lib/gamification";
+import { loadLearner, greeting, dailyGoalXp, type Learner } from "@/lib/learner";
+import { isDailyDone } from "@/lib/daily";
 
-export default function HomePage() {
+type T = { en: string; gu: string; hi: string };
+type Module = { href: string; emoji: string; title: T; blurb: T; accent?: boolean };
+
+const MODULES: Module[] = [
+  {
+    href: "/daily",
+    emoji: "🔥",
+    title: { en: "Daily Challenge", gu: "આજનો પડકાર", hi: "आज की चुनौती" },
+    blurb: { en: "One task a day", gu: "રોજ એક કાર્ય", hi: "रोज़ एक काम" },
+    accent: true,
+  },
+  {
+    href: "/coach",
+    emoji: "🧑‍🏫",
+    title: { en: "AI Coach", gu: "AI કોચ", hi: "AI कोच" },
+    blurb: { en: "Fix your sentences", gu: "વાક્યો સુધારો", hi: "वाक्य सुधारें" },
+  },
+  {
+    href: "/scenarios",
+    emoji: "🎭",
+    title: { en: "Role-play", gu: "રોલ-પ્લે", hi: "रोल-प्ले" },
+    blurb: { en: "Real situations", gu: "વાસ્તવિક પ્રસંગો", hi: "असली परिस्थितियाँ" },
+  },
+  {
+    href: "/learn",
+    emoji: "📚",
+    title: { en: "Lessons", gu: "પાઠ", hi: "पाठ" },
+    blurb: { en: "Words & quizzes", gu: "શબ્દો અને ક્વિઝ", hi: "शब्द और क्विज़" },
+  },
+  {
+    href: "/speaking",
+    emoji: "🗣️",
+    title: { en: "Speaking", gu: "બોલવું", hi: "बोलना" },
+    blurb: { en: "Score your voice", gu: "તમારો અવાજ માપો", hi: "अपनी आवाज़ मापें" },
+  },
+  {
+    href: "/vocab",
+    emoji: "📖",
+    title: { en: "Vocabulary", gu: "શબ્દભંડોળ", hi: "शब्दावली" },
+    blurb: { en: "Review saved words", gu: "સાચવેલા શબ્દો", hi: "सहेजे शब्द" },
+  },
+  {
+    href: "/tutor",
+    emoji: "💬",
+    title: { en: "Ask Tutor", gu: "શિક્ષકને પૂછો", hi: "शिक्षक से पूछें" },
+    blurb: { en: "Any question", gu: "કોઈ પણ સવાલ", hi: "कोई भी सवाल" },
+  },
+  {
+    href: "/progress",
+    emoji: "📊",
+    title: { en: "Progress", gu: "પ્રગતિ", hi: "प्रगति" },
+    blurb: { en: "Track your growth", gu: "વૃદ્ધિ જુઓ", hi: "वृद्धि देखें" },
+  },
+];
+
+export default function DashboardPage() {
   const { lang } = useLanguage();
-  const { choice } = useLevel();
   const t = ui[lang];
 
-  const [scores, setScores] = useState<Record<string, number>>({});
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [game, setGame] = useState<GameState | null>(null);
+  const [learner, setLearner] = useState<Learner | null>(null);
+  const [dailyDone, setDailyDone] = useState(false);
 
   useEffect(() => {
-    const saved: Record<string, number> = {};
-    for (const c of categories) {
-      const v = localStorage.getItem(`bolo-score-${c.slug}`);
-      if (v) saved[c.slug] = Number(v);
-    }
-    setScores(saved);
     setProfile(loadProfile());
+    setGame(loadGame());
+    setLearner(loadLearner());
+    setDailyDone(isDailyDone());
   }, []);
 
-  // Effective level for a category: explicit tab choice, else adaptive level.
-  const levelFor = (slug: string): Level =>
-    choice ?? (profile ? getProgress(slug, profile).level : "beginner");
+  // First render (SSR / pre-hydration) shows a calm skeleton.
+  if (!profile || !game || !learner) {
+    return <div className="clay-card h-48 animate-pulse rounded-clay" aria-hidden="true" />;
+  }
 
-  const pace = profile ? getPace(profile) : "steady";
-  const paceLabel =
-    pace === "fast" ? t.paceFast : pace === "careful" ? t.paceCareful : t.paceSteady;
-  const paceHint =
-    pace === "fast"
-      ? t.paceHintFast
-      : pace === "careful"
-        ? t.paceHintCareful
-        : t.paceHintSteady;
+  const onboarded = isOnboarded(profile);
+  const rank = rankFor(game.xp);
+  const goal = dailyGoalXp(learner.dailyMinutes);
+  const todayXp = xpToday(game);
+  const goalLeft = Math.max(0, goal - todayXp);
+  const week = recentDays(7, game);
+  const weekMax = Math.max(10, ...week.map((d) => d.xp));
+  const badges = earnedBadges(game);
 
+  const ranked = [...categories].sort(
+    (a, b) => masteryPercent(a.slug, profile) - masteryPercent(b.slug, profile),
+  );
+  const weak = profile.totalQuizzes > 0 ? ranked[0] : null;
+  const strong = profile.totalQuizzes > 0 ? ranked[ranked.length - 1] : null;
   const rec =
-    profile && profile.totalQuizzes > 0
+    profile.totalQuizzes > 0
       ? getRecommendation(categories.map((c) => c.slug), profile)
       : null;
-  const recCat = rec ? categories.find((c) => c.slug === rec.slug) : undefined;
 
   return (
-    <div>
-      <section className="mb-6 text-center">
-        <h1 className="font-heading text-4xl font-bold text-primary sm:text-5xl">
-          Bolo<span className="text-cta">English</span>
+    <div className="space-y-6">
+      {/* Header */}
+      <section>
+        <h1 className="font-heading text-3xl font-bold text-primary sm:text-4xl">
+          {greeting(learner.name, lang)}
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-ink/80">
-          {t.tagline}
-        </p>
+        <p className="mt-1 font-semibold text-ink/70">{t.dashSub}</p>
       </section>
 
-      {/* Adaptive pace banner — appears once the learner has practised. */}
-      {profile && profile.totalQuizzes > 0 && (
-        <div className="clay-card mx-auto mb-5 max-w-xl px-5 py-3 text-center">
-          <p className="font-heading font-bold text-primary">{paceLabel}</p>
-          <p className="text-sm font-semibold text-ink/60">{paceHint}</p>
-        </div>
-      )}
-
-      {/* Level tabs */}
-      <section className="mb-3 text-center">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wide text-ink/50">
-          {t.yourLevel}
-        </p>
-        <LevelTabs />
-        {choice === null && (
-          <p className="mt-2 text-sm font-semibold text-cta-dark">{t.autoHint}</p>
-        )}
-      </section>
-
-      {/* Recommendation — nudge the learner to their weakest topic. */}
-      {recCat && (
-        <div className="clay-card mx-auto mb-8 mt-4 flex max-w-2xl flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between">
+      {/* Onboarding CTA */}
+      {!onboarded && (
+        <div className="clay-card flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-heading text-lg font-bold text-cta-dark">
-              💡 {t.recommendTitle}: {recCat.title[lang]}
-            </p>
-            <p className="text-sm font-semibold text-ink/70">{t.recommendBody}</p>
+            <p className="font-heading text-lg font-bold text-cta-dark">👋 {t.placementTitle}</p>
+            <p className="text-sm font-semibold text-ink/70">{t.placementIntro}</p>
           </div>
           <Link
-            href={`/learn/${recCat.slug}`}
+            href="/start"
             className="clay-btn shrink-0 bg-cta px-5 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
           >
-            {t.practiceNow} →
+            {t.getStarted} →
           </Link>
         </div>
       )}
 
-      <section
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        aria-label={t.lessons}
-      >
-        {categories.map((c) => {
-          const lv = levelFor(c.slug);
-          const mastery = profile ? masteryPercent(c.slug, profile) : 0;
-          return (
-            <div key={c.slug} className="clay-card flex flex-col gap-4 p-6">
-              <div className="flex items-center gap-3">
-                <span className="clay-btn inline-flex rounded-2xl bg-primary-soft/20 p-3 text-primary">
-                  <CategoryIcon icon={c.icon} />
-                </span>
-                <div className="min-w-0">
-                  <h2 className="font-heading text-xl font-bold">{c.title[lang]}</h2>
-                  <p className="text-sm font-semibold text-ink/60">{c.title.en}</p>
-                </div>
-              </div>
+      {/* Top stats: daily goal ring + streak/xp/rank */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="clay-card flex items-center gap-4 p-5 sm:col-span-1">
+          <RingProgress value={goal > 0 ? todayXp / goal : 0} size={96} stroke={10}>
+            <span className="font-heading text-xl font-bold text-cta-dark">{todayXp}</span>
+            <span className="text-[10px] font-bold text-ink/50">/ {goal}</span>
+          </RingProgress>
+          <div>
+            <p className="font-heading font-bold text-ink">{t.dailyGoal}</p>
+            <p className="text-sm font-semibold text-ink/60">
+              {goalLeft === 0 ? t.goalMet : `${goalLeft} ${t.xpToGoal}`}
+            </p>
+          </div>
+        </div>
 
-              {/* Level badge */}
-              <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary-soft/20 px-3 py-1 text-xs font-bold text-primary">
-                {levelEmoji[lv]} {levelLabel[lv][lang]}
-              </span>
-
-              {/* Mastery progress */}
-              <div>
-                <div className="mb-1 flex items-center justify-between text-xs font-bold text-ink/60">
-                  <span>{t.mastery}</span>
-                  <span>{mastery}%</span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-bg">
-                  <div
-                    className="h-full rounded-full bg-cta transition-all"
-                    style={{ width: `${mastery}%` }}
-                  />
-                </div>
-              </div>
-
-              {scores[c.slug] !== undefined && (
-                <p className="text-sm font-bold text-cta-dark">
-                  {t.bestScore}: {scores[c.slug]}
-                </p>
-              )}
-
-              <div className="mt-auto flex gap-2">
-                <Link
-                  href={`/learn/${c.slug}`}
-                  className="clay-btn flex-1 bg-primary px-4 py-2.5 text-center font-bold text-white hover:bg-primary/90"
-                >
-                  {t.startLearning}
-                </Link>
-                <Link
-                  href={`/quiz/${c.slug}`}
-                  className="clay-btn flex-1 bg-cta px-4 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
-                >
-                  {t.takeQuiz}
-                </Link>
-              </div>
-            </div>
-          );
-        })}
+        <div className="clay-card flex items-center justify-around gap-2 p-5 sm:col-span-2">
+          <Stat emoji="🔥" value={game.streak} label={t.dayStreak} />
+          <Stat emoji="⚡" value={game.xp} label={t.xp} />
+          <div className="text-center">
+            <p className="text-2xl">🏅</p>
+            <p className="font-heading text-lg font-bold text-primary">{rank.title[lang]}</p>
+            <p className="text-xs font-bold text-ink/50">{t.rank} {rank.level}</p>
+          </div>
+        </div>
       </section>
+
+      {/* Continue / daily nudge */}
+      {!dailyDone && (
+        <Link
+          href="/daily"
+          className="clay-btn flex items-center justify-between gap-3 bg-cta p-5 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+        >
+          <span className="flex items-center gap-3">
+            <span className="text-2xl" aria-hidden="true">🔥</span>
+            <span>
+              <span className="block font-heading text-lg">{t.dailyTitle}</span>
+              <span className="block text-sm font-semibold text-white/85">{t.dailyIntro}</span>
+            </span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
+
+      {/* Module launcher */}
+      <section>
+        <h2 className="mb-3 font-heading text-xl font-bold text-ink">{t.modulesTitle}</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {MODULES.map((m) => (
+            <Link
+              key={m.href}
+              href={m.href}
+              className={`clay-card flex flex-col gap-1 p-4 transition hover:-translate-y-0.5 ${
+                m.accent ? "border-l-4 border-cta" : ""
+              }`}
+            >
+              <span className="text-3xl" aria-hidden="true">{m.emoji}</span>
+              <span className="font-heading font-bold text-ink">{m.title[lang]}</span>
+              <span className="text-xs font-semibold text-ink/55">{m.blurb[lang]}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Weekly activity */}
+      <section className="clay-card p-5">
+        <h2 className="mb-3 font-heading text-lg font-bold text-ink">{t.weeklyActivity}</h2>
+        <div className="flex items-end justify-between gap-2" style={{ height: 96 }}>
+          {week.map((d) => (
+            <div key={d.day} className="flex flex-1 flex-col items-center justify-end gap-1">
+              <div
+                className="w-full rounded-t-lg bg-cta/80"
+                style={{ height: `${Math.max(4, (d.xp / weekMax) * 76)}px` }}
+                title={`${d.xp} XP`}
+              />
+              <span className="text-[10px] font-bold text-ink/40">{d.day.slice(8)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Weak / strong + recommendation */}
+      {(weak || strong) && (
+        <section className="grid gap-4 sm:grid-cols-2">
+          {weak && (
+            <div className="clay-card p-5">
+              <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.weakAreas}</p>
+              <p className="mt-1 font-heading text-lg font-bold text-ink">{weak.title[lang]}</p>
+              <p className="text-sm font-semibold text-ink/60">{masteryPercent(weak.slug, profile)}% {t.mastery}</p>
+              <Link
+                href={`/learn/${rec?.slug ?? weak.slug}`}
+                className="clay-btn mt-3 inline-flex bg-cta px-4 py-2 text-sm font-bold text-white shadow-clay-green hover:bg-cta-dark"
+              >
+                {t.practiceNow} →
+              </Link>
+            </div>
+          )}
+          {strong && (
+            <div className="clay-card p-5">
+              <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.strongAreas}</p>
+              <p className="mt-1 font-heading text-lg font-bold text-ink">{strong.title[lang]}</p>
+              <p className="text-sm font-semibold text-ink/60">{masteryPercent(strong.slug, profile)}% {t.mastery}</p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Badges */}
+      <section className="clay-card p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-heading text-lg font-bold text-ink">{t.badgesTitle}</h2>
+          <Link href="/progress" className="text-sm font-bold text-primary hover:underline">
+            {t.viewProgress} →
+          </Link>
+        </div>
+        {badges.length ? (
+          <div className="flex flex-wrap gap-3">
+            {badges.map((b) => (
+              <div key={b.id} className="flex flex-col items-center gap-1" title={b.desc[lang]}>
+                <span className="text-3xl" aria-hidden="true">{b.emoji}</span>
+                <span className="text-xs font-bold text-ink/70">{b.title[lang]}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="font-semibold text-ink/55">{t.noBadges}</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Stat({ emoji, value, label }: { emoji: string; value: number; label: string }) {
+  return (
+    <div className="text-center">
+      <p className="text-2xl" aria-hidden="true">{emoji}</p>
+      <p className="font-heading text-2xl font-bold text-ink">{value}</p>
+      <p className="text-xs font-bold text-ink/50">{label}</p>
     </div>
   );
 }

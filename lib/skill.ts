@@ -37,6 +37,10 @@ export type Profile = {
   totalQuizzes: number;
   totalCorrect: number;
   totalQuestions: number;
+  /** stage the learner starts new topics at (set by the placement quiz) */
+  startStage: Level;
+  /** whether the learner has completed the placement quiz */
+  onboarded: boolean;
 };
 
 export type RecordResult = {
@@ -47,10 +51,10 @@ export type RecordResult = {
   pace: Pace;
 };
 
-const KEY = "bolo-skill-v1";
+const KEY = "bolo-skill-v2"; // v2: graded stage ladder (was 3-level)
 
-const PROMOTE_AT = 80; // avg accuracy % to move up a level
-const DEMOTE_AT = 40; // avg accuracy % to drop back a level
+const PROMOTE_AT = 80; // avg accuracy % to move up a stage
+const DEMOTE_AT = 40; // avg accuracy % to drop back a stage
 const RECENT_CAP = 5;
 
 const emptyProfile = (): Profile => ({
@@ -58,10 +62,12 @@ const emptyProfile = (): Profile => ({
   totalQuizzes: 0,
   totalCorrect: 0,
   totalQuestions: 0,
+  startStage: "prekg",
+  onboarded: false,
 });
 
-const freshCat = (): CatProgress => ({
-  level: "beginner",
+const freshCat = (start: Level = "prekg"): CatProgress => ({
+  level: start,
   attempts: 0,
   recent: [],
   mastered: [],
@@ -89,7 +95,25 @@ function saveProfile(p: Profile) {
 
 export function getProgress(slug: string, profile?: Profile): CatProgress {
   const p = profile ?? loadProfile();
-  return p.cats[slug] ?? freshCat();
+  return p.cats[slug] ?? freshCat(p.startStage);
+}
+
+export function isOnboarded(profile?: Profile): boolean {
+  return (profile ?? loadProfile()).onboarded;
+}
+
+/**
+ * Apply the placement-quiz result: remember the starting stage, mark the
+ * learner onboarded, and align every category to that stage.
+ */
+export function applyPlacement(stage: Level, slugs: string[] = []) {
+  const p = loadProfile();
+  p.startStage = stage;
+  p.onboarded = true;
+  for (const slug of slugs) {
+    p.cats[slug] = { ...freshCat(stage) };
+  }
+  saveProfile(p);
 }
 
 const avg = (xs: number[]) =>
@@ -133,7 +157,7 @@ export function recordQuiz(
   total: number,
 ): RecordResult {
   const p = loadProfile();
-  const c = { ...(p.cats[slug] ?? freshCat()) };
+  const c = { ...(p.cats[slug] ?? freshCat(p.startStage)) };
   // Keep the working level in sync with the level actually played.
   c.level = level;
 

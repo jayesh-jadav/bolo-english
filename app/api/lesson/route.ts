@@ -1,10 +1,12 @@
 import { GoogleGenerativeAI, SchemaType, type Schema } from "@google/generative-ai";
 import { NextRequest } from "next/server";
 import { getCategory } from "@/lib/lessons";
-import { type Level, levelPrompt, levelLabel } from "@/lib/levels";
+import { type Level, LEVELS, levelPrompt, levelLabel } from "@/lib/levels";
 
 function asLevel(v: unknown): Level {
-  return v === "intermediate" || v === "advanced" ? v : "beginner";
+  return typeof v === "string" && (LEVELS as string[]).includes(v)
+    ? (v as Level)
+    : "prekg";
 }
 
 export const runtime = "nodejs";

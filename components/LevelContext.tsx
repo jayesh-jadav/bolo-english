@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Level } from "@/lib/levels";
+import { type Level, LEVELS } from "@/lib/levels";
 
 /** null = "Auto" — defer to each category's own adaptive level. */
 export type LevelChoice = Level | null;
@@ -21,8 +21,8 @@ export function LevelProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("bolo-level");
-    if (saved === "beginner" || saved === "intermediate" || saved === "advanced") {
-      setChoiceState(saved);
+    if (saved && (LEVELS as string[]).includes(saved)) {
+      setChoiceState(saved as Level);
     } else {
       setChoiceState(null);
     }

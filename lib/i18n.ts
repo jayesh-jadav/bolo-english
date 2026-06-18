@@ -50,6 +50,126 @@ type UIStrings = {
   nextLevelQuiz: string;
   accuracy: string;
   yourProgress: string;
+  // stages / onboarding
+  yourStage: string;
+  chooseStage: string;
+  placementTitle: string;
+  placementIntro: string;
+  getStarted: string;
+  startHere: string;
+  weStartYou: string;
+  retakePlacement: string;
+  notSure: string;
+  // skill modes
+  skillRead: string;
+  skillListen: string;
+  skillSpeak: string;
+  skillWrite: string;
+  practice: string;
+  test: string;
+  // listen
+  listenPrompt: string;
+  playAgain: string;
+  revealMeaning: string;
+  // speak
+  speakPrompt: string;
+  tapToSpeak: string;
+  listeningNow: string;
+  youSaid: string;
+  speakGreat: string;
+  speakTry: string;
+  micUnsupported: string;
+  // write
+  writePrompt: string;
+  typeHere: string;
+  check: string;
+  showAnswer: string;
+  writeCorrect: string;
+  writeWrong: string;
+  // ── product modules ──
+  themeToggle: string;
+  navHome: string;
+  coach: string;
+  dashSub: string;
+  dailyGoal: string;
+  dayStreak: string;
+  streak: string;
+  xp: string;
+  rank: string;
+  words: string;
+  goalMet: string;
+  xpToGoal: string;
+  modulesTitle: string;
+  weeklyActivity: string;
+  weakAreas: string;
+  strongAreas: string;
+  badgesTitle: string;
+  noBadges: string;
+  viewProgress: string;
+  rankUp: string;
+  badgeEarned: string;
+  // coach
+  coachTitle: string;
+  coachIntro: string;
+  coachPlaceholder: string;
+  correction: string;
+  explanationLabel: string;
+  newWordLabel: string;
+  practiceQ: string;
+  alreadyCorrect: string;
+  coachError: string;
+  saveWord: string;
+  savedWord: string;
+  // scenarios
+  scenariosTitle: string;
+  scenariosIntro: string;
+  yourGoal: string;
+  typeReply: string;
+  youLabel: string;
+  finishPractice: string;
+  practiceComplete: string;
+  // daily
+  dailyTitle: string;
+  dailyIntro: string;
+  dailyDone: string;
+  dailyDoneBody: string;
+  startChallenge: string;
+  todaysFocus: string;
+  // speaking
+  speakingTitle: string;
+  speakingIntro: string;
+  pronunciationLabel: string;
+  fluencyLabel: string;
+  confidenceLabel: string;
+  overallLabel: string;
+  tipGreat: string;
+  tipGood: string;
+  tipSlow: string;
+  tipUnclear: string;
+  nextSentence: string;
+  readAloud: string;
+  // vocab
+  vocabTitle: string;
+  reviewTitle: string;
+  noReviews: string;
+  knewIt: string;
+  didntKnow: string;
+  savedWords: string;
+  vocabEmpty: string;
+  reviewComplete: string;
+  due: string;
+  masteredWords: string;
+  // progress
+  vocabGrowth: string;
+  recommendationsTitle: string;
+  overallAccuracy: string;
+  // onboarding extensions
+  askName: string;
+  namePlaceholder: string;
+  askGoal: string;
+  askTime: string;
+  minPerDay: string;
+  skip: string;
 };
 
 export const ui: Record<Lang, UIStrings> = {
@@ -104,6 +224,113 @@ export const ui: Record<Lang, UIStrings> = {
     nextLevelQuiz: "આગળના સ્તરની ક્વિઝ",
     accuracy: "ચોકસાઈ",
     yourProgress: "તમારી પ્રગતિ",
+    yourStage: "તમારો તબક્કો",
+    chooseStage: "તમારો તબક્કો પસંદ કરો",
+    placementTitle: "ચાલો તમારી શરૂઆત શોધીએ",
+    placementIntro: "થોડા સવાલોના જવાબ આપો — અમે તમારા માટે યોગ્ય તબક્કો નક્કી કરીશું.",
+    getStarted: "શરૂ કરો",
+    startHere: "અહીંથી શરૂ કરો",
+    weStartYou: "અમે તમને અહીંથી શરૂ કરાવીશું",
+    retakePlacement: "ફરી ટેસ્ટ આપો",
+    notSure: "ખબર નથી? ઝડપી ટેસ્ટ આપો",
+    skillRead: "વાંચો",
+    skillListen: "સાંભળો",
+    skillSpeak: "બોલો",
+    skillWrite: "લખો",
+    practice: "અભ્યાસ",
+    test: "ટેસ્ટ",
+    listenPrompt: "સાંભળો અને અર્થ વિચારો",
+    playAgain: "ફરી સાંભળો",
+    revealMeaning: "અર્થ બતાવો",
+    speakPrompt: "આ શબ્દ મોટેથી બોલો",
+    tapToSpeak: "બોલવા માટે દબાવો",
+    listeningNow: "સાંભળી રહ્યો છું...",
+    youSaid: "તમે કહ્યું",
+    speakGreat: "સરસ ઉચ્ચાર! 🎉",
+    speakTry: "ફરી પ્રયત્ન કરો",
+    micUnsupported: "આ બ્રાઉઝરમાં માઇક કામ કરતું નથી. Chrome વાપરો.",
+    writePrompt: "આ શબ્દ અંગ્રેજીમાં લખો",
+    typeHere: "અહીં લખો...",
+    check: "તપાસો",
+    showAnswer: "જવાબ બતાવો",
+    writeCorrect: "બરાબર! 🎉",
+    writeWrong: "ફરી પ્રયત્ન કરો. સાચો જવાબ:",
+    themeToggle: "થીમ બદલો",
+    navHome: "હોમ",
+    coach: "AI કોચ",
+    dashSub: "ચાલો આજે અંગ્રેજી શીખીએ!",
+    dailyGoal: "આજનું લક્ષ્ય",
+    dayStreak: "દિવસની સ્ટ્રીક",
+    streak: "સ્ટ્રીક",
+    xp: "XP",
+    rank: "રેન્ક",
+    words: "શબ્દો",
+    goalMet: "આજનું લક્ષ્ય પૂર્ણ! 🎉",
+    xpToGoal: "XP બાકી",
+    modulesTitle: "શું શીખશો?",
+    weeklyActivity: "આ અઠવાડિયું",
+    weakAreas: "નબળા વિષયો",
+    strongAreas: "મજબૂત વિષયો",
+    badgesTitle: "તમારા બેજ",
+    noBadges: "હજી કોઈ બેજ નથી — શીખવાનું શરૂ કરો!",
+    viewProgress: "પૂરી પ્રગતિ જુઓ",
+    rankUp: "નવો રેન્ક! 🎉",
+    badgeEarned: "નવો બેજ મળ્યો!",
+    coachTitle: "AI કોચ",
+    coachIntro: "તમારું કોઈ પણ અંગ્રેજી વાક્ય લખો — હું તેને સુધારીશ, સમજાવીશ અને નવો શબ્દ શીખવીશ.",
+    coachPlaceholder: "દા.ત. I go office yesterday",
+    correction: "સુધારો",
+    explanationLabel: "સમજૂતી",
+    newWordLabel: "નવો શબ્દ",
+    practiceQ: "અભ્યાસ પ્રશ્ન",
+    alreadyCorrect: "એકદમ સાચું! 🎉",
+    coachError: "અત્યારે કોચ ઉપલબ્ધ નથી. થોડી વાર પછી પ્રયત્ન કરો.",
+    saveWord: "શબ્દ સાચવો",
+    savedWord: "સાચવ્યું ✓",
+    scenariosTitle: "રોલ-પ્લે અભ્યાસ",
+    scenariosIntro: "વાસ્તવિક પરિસ્થિતિમાં અંગ્રેજી બોલવાનો અભ્યાસ કરો.",
+    yourGoal: "તમારું લક્ષ્ય",
+    typeReply: "તમારો જવાબ લખો...",
+    youLabel: "તમે",
+    finishPractice: "પૂર્ણ કરો (+XP)",
+    practiceComplete: "સરસ અભ્યાસ! 🎉",
+    dailyTitle: "આજનો પડકાર",
+    dailyIntro: "આજે થોડી મિનિટ — તમારી સ્ટ્રીક જાળવો અને XP કમાવો.",
+    dailyDone: "આજનો પડકાર પૂર્ણ! 🎉",
+    dailyDoneBody: "કાલે ફરી આવો અને સ્ટ્રીક જાળવી રાખો.",
+    startChallenge: "પડકાર શરૂ કરો",
+    todaysFocus: "આજનો વિષય",
+    speakingTitle: "બોલવાનો અભ્યાસ",
+    speakingIntro: "વાક્ય મોટેથી બોલો — તમારો ઉચ્ચાર, પ્રવાહ અને આત્મવિશ્વાસ માપો.",
+    pronunciationLabel: "ઉચ્ચાર",
+    fluencyLabel: "પ્રવાહ",
+    confidenceLabel: "આત્મવિશ્વાસ",
+    overallLabel: "કુલ સ્કોર",
+    tipGreat: "ઉત્તમ! એકદમ સ્પષ્ટ. 🎉",
+    tipGood: "સારું! થોડો વધુ અભ્યાસ કરો.",
+    tipSlow: "થોડું વધુ ઝડપથી અને સહજ બોલો.",
+    tipUnclear: "ધીમે અને સ્પષ્ટ બોલો, દરેક શબ્દ પર ધ્યાન આપો.",
+    nextSentence: "આગળનું વાક્ય",
+    readAloud: "આ વાક્ય મોટેથી વાંચો",
+    vocabTitle: "શબ્દભંડોળ",
+    reviewTitle: "આજની સમીક્ષા",
+    noReviews: "આજે સમીક્ષા માટે કોઈ શબ્દ બાકી નથી. 🎉",
+    knewIt: "આવડ્યું ✓",
+    didntKnow: "ભૂલી ગયો ✗",
+    savedWords: "સાચવેલા શબ્દો",
+    vocabEmpty: "હજી કોઈ શબ્દ સાચવ્યો નથી. પાઠમાં શબ્દ પર '+' દબાવી સાચવો.",
+    reviewComplete: "સમીક્ષા પૂર્ણ! 🎉",
+    due: "બાકી",
+    masteredWords: "નિપુણ શબ્દો",
+    vocabGrowth: "શબ્દભંડોળ વૃદ્ધિ",
+    recommendationsTitle: "તમારા માટે ભલામણ",
+    overallAccuracy: "કુલ ચોકસાઈ",
+    askName: "તમારું નામ શું છે?",
+    namePlaceholder: "તમારું નામ",
+    askGoal: "તમારું મુખ્ય લક્ષ્ય શું છે?",
+    askTime: "રોજ કેટલો સમય આપી શકશો?",
+    minPerDay: "મિનિટ/દિવસ",
+    skip: "છોડો",
   },
   hi: {
     appName: "Bolo English",
@@ -156,5 +383,112 @@ export const ui: Record<Lang, UIStrings> = {
     nextLevelQuiz: "अगले स्तर की क्विज़",
     accuracy: "सटीकता",
     yourProgress: "आपकी प्रगति",
+    yourStage: "आपका चरण",
+    chooseStage: "अपना चरण चुनें",
+    placementTitle: "आइए आपकी शुरुआत ढूँढें",
+    placementIntro: "कुछ सवालों के जवाब दें — हम आपके लिए सही चरण तय करेंगे।",
+    getStarted: "शुरू करें",
+    startHere: "यहाँ से शुरू करें",
+    weStartYou: "हम आपको यहाँ से शुरू कराएँगे",
+    retakePlacement: "फिर से टेस्ट दें",
+    notSure: "पता नहीं? जल्दी टेस्ट दें",
+    skillRead: "पढ़ें",
+    skillListen: "सुनें",
+    skillSpeak: "बोलें",
+    skillWrite: "लिखें",
+    practice: "अभ्यास",
+    test: "टेस्ट",
+    listenPrompt: "सुनें और अर्थ सोचें",
+    playAgain: "फिर सुनें",
+    revealMeaning: "अर्थ दिखाएँ",
+    speakPrompt: "इस शब्द को ज़ोर से बोलें",
+    tapToSpeak: "बोलने के लिए दबाएँ",
+    listeningNow: "सुन रहा हूँ...",
+    youSaid: "आपने कहा",
+    speakGreat: "बढ़िया उच्चारण! 🎉",
+    speakTry: "फिर कोशिश करें",
+    micUnsupported: "इस ब्राउज़र में माइक काम नहीं करता। Chrome का उपयोग करें।",
+    writePrompt: "इस शब्द को अंग्रेज़ी में लिखें",
+    typeHere: "यहाँ लिखें...",
+    check: "जाँचें",
+    showAnswer: "उत्तर दिखाएँ",
+    writeCorrect: "सही! 🎉",
+    writeWrong: "फिर कोशिश करें। सही उत्तर:",
+    themeToggle: "थीम बदलें",
+    navHome: "होम",
+    coach: "AI कोच",
+    dashSub: "आइए आज अंग्रेज़ी सीखें!",
+    dailyGoal: "आज का लक्ष्य",
+    dayStreak: "दिन की स्ट्रीक",
+    streak: "स्ट्रीक",
+    xp: "XP",
+    rank: "रैंक",
+    words: "शब्द",
+    goalMet: "आज का लक्ष्य पूरा! 🎉",
+    xpToGoal: "XP बाकी",
+    modulesTitle: "क्या सीखेंगे?",
+    weeklyActivity: "इस सप्ताह",
+    weakAreas: "कमज़ोर विषय",
+    strongAreas: "मज़बूत विषय",
+    badgesTitle: "आपके बैज",
+    noBadges: "अभी कोई बैज नहीं — सीखना शुरू करें!",
+    viewProgress: "पूरी प्रगति देखें",
+    rankUp: "नया रैंक! 🎉",
+    badgeEarned: "नया बैज मिला!",
+    coachTitle: "AI कोच",
+    coachIntro: "अपना कोई भी अंग्रेज़ी वाक्य लिखें — मैं उसे सुधारूँगा, समझाऊँगा और नया शब्द सिखाऊँगा।",
+    coachPlaceholder: "जैसे: I go office yesterday",
+    correction: "सुधार",
+    explanationLabel: "समझाइश",
+    newWordLabel: "नया शब्द",
+    practiceQ: "अभ्यास सवाल",
+    alreadyCorrect: "बिल्कुल सही! 🎉",
+    coachError: "अभी कोच उपलब्ध नहीं है। थोड़ी देर बाद कोशिश करें।",
+    saveWord: "शब्द सहेजें",
+    savedWord: "सहेजा ✓",
+    scenariosTitle: "रोल-प्ले अभ्यास",
+    scenariosIntro: "असली परिस्थिति में अंग्रेज़ी बोलने का अभ्यास करें।",
+    yourGoal: "आपका लक्ष्य",
+    typeReply: "अपना जवाब लिखें...",
+    youLabel: "आप",
+    finishPractice: "पूरा करें (+XP)",
+    practiceComplete: "बढ़िया अभ्यास! 🎉",
+    dailyTitle: "आज की चुनौती",
+    dailyIntro: "आज कुछ मिनट — अपनी स्ट्रीक बनाए रखें और XP कमाएं।",
+    dailyDone: "आज की चुनौती पूरी! 🎉",
+    dailyDoneBody: "कल फिर आएं और स्ट्रीक बनाए रखें।",
+    startChallenge: "चुनौती शुरू करें",
+    todaysFocus: "आज का विषय",
+    speakingTitle: "बोलने का अभ्यास",
+    speakingIntro: "वाक्य ज़ोर से बोलें — अपना उच्चारण, प्रवाह और आत्मविश्वास मापें।",
+    pronunciationLabel: "उच्चारण",
+    fluencyLabel: "प्रवाह",
+    confidenceLabel: "आत्मविश्वास",
+    overallLabel: "कुल स्कोर",
+    tipGreat: "उत्तम! बिल्कुल स्पष्ट। 🎉",
+    tipGood: "अच्छा! थोड़ा और अभ्यास करें।",
+    tipSlow: "थोड़ा और तेज़ और सहज बोलें।",
+    tipUnclear: "धीरे और स्पष्ट बोलें, हर शब्द पर ध्यान दें।",
+    nextSentence: "अगला वाक्य",
+    readAloud: "इस वाक्य को ज़ोर से पढ़ें",
+    vocabTitle: "शब्दावली",
+    reviewTitle: "आज की समीक्षा",
+    noReviews: "आज समीक्षा के लिए कोई शब्द बाकी नहीं। 🎉",
+    knewIt: "आता था ✓",
+    didntKnow: "भूल गया ✗",
+    savedWords: "सहेजे शब्द",
+    vocabEmpty: "अभी कोई शब्द सहेजा नहीं। पाठ में शब्द पर '+' दबाकर सहेजें।",
+    reviewComplete: "समीक्षा पूरी! 🎉",
+    due: "बाकी",
+    masteredWords: "निपुण शब्द",
+    vocabGrowth: "शब्दावली वृद्धि",
+    recommendationsTitle: "आपके लिए सिफ़ारिश",
+    overallAccuracy: "कुल सटीकता",
+    askName: "आपका नाम क्या है?",
+    namePlaceholder: "आपका नाम",
+    askGoal: "आपका मुख्य लक्ष्य क्या है?",
+    askTime: "रोज़ कितना समय दे सकेंगे?",
+    minPerDay: "मिनट/दिन",
+    skip: "छोड़ें",
   },
 };

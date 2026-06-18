@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
+import { useTheme } from "./ThemeContext";
 import { ui } from "@/lib/i18n";
 
 export default function NavBar() {
   const { lang, setLang } = useLanguage();
+  const { theme, toggle } = useTheme();
   const t = ui[lang];
   const pathname = usePathname();
 
   const links = [
-    { href: "/", label: t.lessons },
-    { href: "/tutor", label: t.tutor },
+    { href: "/", label: t.navHome },
+    { href: "/learn", label: t.lessons },
+    { href: "/coach", label: t.coach },
   ];
 
   return (
@@ -34,7 +37,7 @@ export default function NavBar() {
               className={`clay-btn px-3 py-1.5 text-sm font-bold sm:px-4 ${
                 pathname === l.href
                   ? "bg-primary text-white"
-                  : "bg-white text-ink hover:bg-primary-soft/20"
+                  : "bg-card text-ink hover:bg-primary-soft/20"
               }`}
             >
               {l.label}
@@ -42,7 +45,7 @@ export default function NavBar() {
           ))}
 
           <div
-            className="ml-1 flex rounded-full border-2 border-primary-soft/40 bg-white p-0.5"
+            className="ml-1 flex rounded-full border-2 border-primary-soft/40 bg-card p-0.5"
             role="group"
             aria-label="Choose your language"
           >
@@ -65,6 +68,14 @@ export default function NavBar() {
               हिंदी
             </button>
           </div>
+
+          <button
+            onClick={toggle}
+            aria-label={t.themeToggle}
+            className="clay-btn ml-1 bg-card px-2.5 py-1.5 text-base text-ink hover:bg-primary-soft/20"
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
         </div>
       </nav>
     </header>
