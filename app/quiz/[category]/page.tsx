@@ -131,7 +131,7 @@ export default function QuizPage({
   if (done) {
     return (
       <div className="mx-auto max-w-md text-center">
-        <div className="clay-card p-10">
+        <div className="clay-card p-10 animate-fade-up">
           <p className="font-heading text-2xl font-bold text-primary">{t.yourScore}</p>
           <p className="my-4 font-heading text-6xl font-bold text-cta">
             {score}/{questions.length}
@@ -201,9 +201,9 @@ export default function QuizPage({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-6 flex items-center justify-between gap-2">
+      <div className="mb-6 flex items-center justify-between gap-2 animate-fade-up">
         <div className="flex items-center gap-2">
-          <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
+          <h1 className="text-gradient font-heading text-2xl font-bold text-primary sm:text-3xl">
             {t.quiz}: {cat.title[lang]}
           </h1>
           <span className="hidden items-center gap-1 rounded-full bg-primary-soft/20 px-2.5 py-1 text-xs font-bold text-primary sm:inline-flex">
@@ -215,14 +215,14 @@ export default function QuizPage({
         </p>
       </div>
 
-      <div className="clay-card p-8">
+      <div key={index} className="clay-card p-8 animate-fade-up">
         <p className="text-sm font-bold uppercase tracking-wide text-ink/50">
           {t.whichWordMeans}
         </p>
         <p className="mt-2 font-heading text-3xl font-bold sm:text-4xl">{promptText}</p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2" role="group" aria-label={t.chooseAnswer}>
-          {q.options.map((opt) => {
+          {q.options.map((opt, i) => {
             const isCorrect = opt.en === q.prompt.en;
             const isPicked = picked === opt.en;
             let cls = "bg-card text-ink hover:bg-primary-soft/20";
@@ -236,7 +236,8 @@ export default function QuizPage({
                 key={opt.en}
                 onClick={() => pick(opt.en)}
                 disabled={!!picked}
-                className={`clay-btn px-5 py-4 text-lg font-bold ${cls} ${picked ? "cursor-default" : ""}`}
+                style={{ "--d": `${i * 0.05}s` } as React.CSSProperties}
+                className={`clay-btn animate-pop px-5 py-4 text-lg font-bold ${cls} ${picked ? "cursor-default" : ""}`}
               >
                 {opt.en}
               </button>
@@ -259,9 +260,10 @@ export default function QuizPage({
               <SpeakButton text={q.prompt.en} label={t.listen} />
               <button
                 onClick={next}
-                className="clay-btn bg-primary px-6 py-2 font-bold text-white hover:bg-primary/90"
+                className="clay-btn group bg-primary px-6 py-2 font-bold text-white hover:bg-primary/90"
               >
-                {t.next} →
+                {t.next}{" "}
+                <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
               </button>
             </div>
           </div>

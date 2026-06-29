@@ -5,6 +5,8 @@ import { LanguageProvider } from "@/components/LanguageContext";
 import { LevelProvider } from "@/components/LevelContext";
 import { ThemeProvider } from "@/components/ThemeContext";
 import NavBar from "@/components/NavBar";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/seo";
 
 // Set the theme before first paint to avoid a flash (see Next.js
 // "preventing flash before hydration" guide). Falls back to system preference.
@@ -35,14 +37,53 @@ const devanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Bolo English — અંગ્રેજી શીખો / अंग्रेज़ी सीखें",
-  description:
-    "Learn English step by step with lessons, quizzes and an AI tutor — explained in Gujarati and Hindi.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: SITE.keywords,
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "education",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
+    locale: SITE.locale,
+    alternateLocale: SITE.altLocales,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef2ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1326" },
+  ],
 };
 
 export default function RootLayout({
@@ -52,6 +93,7 @@ export default function RootLayout({
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <JsonLd />
       </head>
       <body
         className={`${baloo.variable} ${nunito.variable} ${gujarati.variable} ${devanagari.variable} antialiased min-h-screen`}

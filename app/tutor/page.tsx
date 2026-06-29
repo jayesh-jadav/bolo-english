@@ -69,12 +69,12 @@ export default function TutorPage() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col" style={{ minHeight: "70vh" }}>
-      <h1 className="mb-4 font-heading text-2xl font-bold text-primary sm:text-3xl">
+      <h1 className="animate-fade-up text-gradient mb-4 font-heading text-2xl font-bold text-primary sm:text-3xl">
         {t.tutor}
       </h1>
 
       <div className="clay-card flex flex-1 flex-col gap-3 overflow-y-auto p-4 sm:p-6">
-        <div className="max-w-[85%] self-start rounded-2xl rounded-bl-md bg-primary-soft/20 px-4 py-3 font-semibold">
+        <div className="animate-fade-up max-w-[85%] self-start rounded-2xl rounded-bl-md bg-primary-soft/20 px-4 py-3 font-semibold">
           {t.tutorIntro}
         </div>
 
@@ -82,14 +82,14 @@ export default function TutorPage() {
           m.role === "user" ? (
             <div
               key={i}
-              className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-primary px-4 py-3 font-semibold text-white"
+              className="animate-fade-up max-w-[85%] self-end rounded-2xl rounded-br-md bg-primary px-4 py-3 font-semibold text-white"
             >
               {m.content}
             </div>
           ) : (
             <div
               key={i}
-              className="max-w-[85%] self-start whitespace-pre-wrap rounded-2xl rounded-bl-md bg-primary-soft/20 px-4 py-3 font-semibold"
+              className="animate-fade-up max-w-[85%] self-start whitespace-pre-wrap rounded-2xl rounded-bl-md bg-primary-soft/20 px-4 py-3 font-semibold"
             >
               {m.content || t.thinking}
             </div>

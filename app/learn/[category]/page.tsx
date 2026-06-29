@@ -70,9 +70,9 @@ export default function LearnPage({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="mb-4 flex items-center justify-between gap-2 animate-fade-up">
         <div className="flex items-center gap-2">
-          <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl">
+          <h1 className="font-heading text-2xl font-bold text-primary sm:text-3xl text-gradient">
             {cat.title[lang]}
           </h1>
           <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft/20 px-2.5 py-1 text-xs font-bold text-primary">
@@ -97,12 +97,13 @@ export default function LearnPage({
 
       {/* Skill mode tabs */}
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label={t.practice}>
-        {SKILLS.map((s) => (
+        {SKILLS.map((s, i) => (
           <button
             key={s.key}
             onClick={() => setSkill(s.key)}
             aria-pressed={skill === s.key}
-            className={`clay-btn px-4 py-2 text-sm font-bold ${
+            style={{ "--d": `${0.1 + i * 0.05}s` } as React.CSSProperties}
+            className={`clay-btn animate-pop px-4 py-2 text-sm font-bold ${
               skill === s.key
                 ? "bg-primary text-white"
                 : "bg-card text-ink hover:bg-primary-soft/20"
@@ -113,7 +114,10 @@ export default function LearnPage({
         ))}
       </div>
 
-      <div className="clay-card p-8">
+      <div
+        className="clay-card p-8 animate-fade-up"
+        style={{ "--d": "0.15s" } as React.CSSProperties}
+      >
         {/* key remounts the activity on card/skill change so its state resets */}
         {skill === "read" && <ReadCard key={`r${safeIndex}`} item={item} lang={lang} t={t} />}
         {skill === "listen" && <ListenCard key={`l${safeIndex}`} item={item} lang={lang} t={t} />}
@@ -121,7 +125,10 @@ export default function LearnPage({
         {skill === "write" && <WriteCard key={`w${safeIndex}`} item={item} lang={lang} t={t} />}
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-3">
+      <div
+        className="mt-6 flex items-center justify-between gap-3 animate-fade-up"
+        style={{ "--d": "0.2s" } as React.CSSProperties}
+      >
         <button
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={safeIndex === 0}
@@ -133,16 +140,18 @@ export default function LearnPage({
         {safeIndex < items.length - 1 ? (
           <button
             onClick={() => setIndex((i) => Math.min(items.length - 1, i + 1))}
-            className="clay-btn bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
+            className="clay-btn group bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
           >
-            {t.next} →
+            {t.next}{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </button>
         ) : (
           <Link
             href={`/quiz/${cat.slug}`}
-            className="clay-btn bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+            className="clay-btn group bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
           >
-            {t.takeQuiz} →
+            {t.takeQuiz}{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         )}
       </div>

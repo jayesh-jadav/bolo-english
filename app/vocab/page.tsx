@@ -29,7 +29,7 @@ export default function VocabPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return <div className="clay-card h-40 animate-pulse" aria-hidden="true" />;
+  if (!mounted) return <div className="clay-card h-40 skeleton" aria-hidden="true" />;
 
   const meaningOf = (c: VocabCard) => (lang === "gu" ? c.gu : c.hi);
   const card = due[idx];
@@ -55,11 +55,11 @@ export default function VocabPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 font-heading text-2xl font-bold text-primary sm:text-3xl">{t.vocabTitle}</h1>
+      <h1 className="mb-1 font-heading text-2xl font-bold text-primary sm:text-3xl text-gradient animate-fade-up">{t.vocabTitle}</h1>
 
       {/* Review session */}
       {card ? (
-        <div className="mt-4">
+        <div className="mt-4 animate-fade-up" style={{ "--d": "0.05s" } as React.CSSProperties}>
           <div className="mb-2 flex items-center justify-between">
             <p className="font-heading text-lg font-bold text-ink">{t.reviewTitle}</p>
             <p className="text-sm font-bold text-ink/50">{idx + 1} {t.of} {due.length}</p>
@@ -104,7 +104,7 @@ export default function VocabPage() {
       )}
 
       {/* Saved words list */}
-      <div className="mt-8">
+      <div className="mt-8 animate-fade-up" style={{ "--d": "0.1s" } as React.CSSProperties}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-heading text-lg font-bold text-ink">{t.savedWords}</h2>
           <span className="rounded-full bg-primary-soft/20 px-3 py-1 text-sm font-bold text-primary">
@@ -121,8 +121,12 @@ export default function VocabPage() {
           </div>
         ) : (
           <div className="space-y-2">
-            {all.map((c) => (
-              <div key={c.en} className="clay-card flex items-center justify-between gap-3 p-4">
+            {all.map((c, i) => (
+              <div
+                key={c.en}
+                className="clay-card flex items-center justify-between gap-3 p-4 animate-fade-up"
+                style={{ "--d": `${0.15 + i * 0.05}s` } as React.CSSProperties}
+              >
                 <div className="min-w-0">
                   <p className="truncate font-heading text-lg font-bold text-ink">{c.en}</p>
                   <p className="truncate text-sm font-semibold text-ink/60">{meaningOf(c)}</p>

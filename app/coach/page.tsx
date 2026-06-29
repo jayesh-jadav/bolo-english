@@ -62,8 +62,8 @@ export default function CoachPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 font-heading text-2xl font-bold text-primary sm:text-3xl">{t.coachTitle}</h1>
-      <p className="mb-5 font-semibold text-ink/70">{t.coachIntro}</p>
+      <h1 className="animate-fade-up text-gradient mb-1 font-heading text-2xl font-bold text-primary sm:text-3xl">{t.coachTitle}</h1>
+      <p className="animate-fade-up mb-5 font-semibold text-ink/70" style={{ "--d": "0.08s" } as React.CSSProperties}>{t.coachIntro}</p>
 
       <form
         onSubmit={(e) => {
@@ -95,7 +95,7 @@ export default function CoachPage() {
       {result && (
         <div className="mt-5 space-y-4">
           {/* Correction */}
-          <div className={`clay-card p-5 ${result.isCorrect ? "border-l-4 border-cta" : "border-l-4 border-primary"}`}>
+          <div className={`animate-fade-up clay-card p-5 ${result.isCorrect ? "border-l-4 border-cta" : "border-l-4 border-primary"}`}>
             <p className="text-sm font-bold uppercase tracking-wide text-ink/50">
               {result.isCorrect ? t.alreadyCorrect : t.correction}
             </p>
@@ -107,14 +107,14 @@ export default function CoachPage() {
 
           {/* Explanation */}
           {!result.isCorrect && (
-            <div className="clay-card p-5">
+            <div className="animate-fade-up clay-card p-5" style={{ "--d": "0.05s" } as React.CSSProperties}>
               <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.explanationLabel}</p>
               <p className="mt-1 text-lg font-semibold text-ink/80">{result.explanation}</p>
             </div>
           )}
 
           {/* New word */}
-          <div className="clay-card p-5">
+          <div className="animate-fade-up clay-card p-5" style={{ "--d": "0.1s" } as React.CSSProperties}>
             <p className="text-sm font-bold uppercase tracking-wide text-cta-dark">{t.newWordLabel}</p>
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -129,7 +129,7 @@ export default function CoachPage() {
           </div>
 
           {/* Practice question */}
-          <div className="clay-card border-l-4 border-cta p-5">
+          <div className="animate-fade-up clay-card border-l-4 border-cta p-5" style={{ "--d": "0.15s" } as React.CSSProperties}>
             <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.practiceQ}</p>
             <p className="mt-1 text-lg font-semibold text-ink">{result.followUp}</p>
             <button

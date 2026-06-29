@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useTheme } from "./ThemeContext";
 import { ui } from "@/lib/i18n";
+import Logo from "./Logo";
 
 export default function NavBar() {
   const { lang, setLang } = useLanguage();
@@ -19,14 +20,14 @@ export default function NavBar() {
   ];
 
   return (
-    <header className="fixed top-4 left-4 right-4 z-50">
+    <header className="animate-fade-up fixed top-4 left-4 right-4 z-50">
       <nav className="clay-card mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5">
         <Link
           href="/"
-          className="font-heading text-xl font-bold text-primary"
+          className="group transition-transform duration-200 hover:-translate-y-0.5"
           aria-label="Bolo English home"
         >
-          Bolo<span className="text-cta">English</span>
+          <Logo withWordmark className="[&_svg]:transition-transform [&_svg]:duration-300 group-hover:[&_svg]:rotate-6" />
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">

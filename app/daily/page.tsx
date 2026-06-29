@@ -65,14 +65,14 @@ export default function DailyPage() {
     setQuestions(qs);
   }, [items]);
 
-  if (!mounted) return <div className="clay-card h-40 animate-pulse" aria-hidden="true" />;
+  if (!mounted) return <div className="clay-card h-40 skeleton" aria-hidden="true" />;
 
   // Already completed today.
   if (done && !complete) {
     return (
       <div className="mx-auto max-w-md text-center">
-        <div className="clay-card p-10">
-          <p className="my-2 text-6xl">🔥</p>
+        <div className="clay-card p-10 animate-fade-up">
+          <p className="my-2 text-6xl float-slow">🔥</p>
           <p className="font-heading text-2xl font-bold text-cta-dark">{t.dailyDone}</p>
           <p className="mt-2 font-semibold text-ink/70">{t.dailyDoneBody}</p>
           <Link href="/" className="clay-btn mt-6 inline-flex bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90">
@@ -87,8 +87,8 @@ export default function DailyPage() {
   if (complete) {
     return (
       <div className="mx-auto max-w-md text-center">
-        <div className="clay-card p-10">
-          <p className="my-2 text-6xl">🎉</p>
+        <div className="clay-card p-10 animate-fade-up">
+          <p className="my-2 text-6xl float-slow">🎉</p>
           <p className="font-heading text-2xl font-bold text-cta-dark">{t.dailyDone}</p>
           <p className="mt-3 font-heading text-4xl font-bold text-primary">+{earned} {t.xp}</p>
           <p className="mt-2 font-semibold text-ink/70">🔥 {streak} {t.dayStreak}</p>
@@ -103,7 +103,7 @@ export default function DailyPage() {
   if (loading || !questions.length || !cat) {
     return (
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-6 font-heading text-2xl font-bold text-primary">{t.dailyTitle}</h1>
+        <h1 className="mb-6 font-heading text-2xl font-bold text-primary animate-fade-up">{t.dailyTitle}</h1>
         <div className="clay-card flex flex-col items-center gap-4 p-12 text-center">
           <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary-soft border-t-primary" />
           <p className="font-bold text-ink/60">{t.generating}</p>
@@ -139,20 +139,20 @@ export default function DailyPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-heading text-2xl font-bold text-primary">{t.dailyTitle}</h1>
+      <div className="mb-2 flex items-center justify-between animate-fade-up">
+        <h1 className="font-heading text-2xl font-bold text-primary text-gradient">{t.dailyTitle}</h1>
         <p className="font-bold text-ink/60">{index + 1} {t.of} {questions.length}</p>
       </div>
-      <p className="mb-5 text-sm font-semibold text-ink/60">
+      <p className="mb-5 text-sm font-semibold text-ink/60 animate-fade-up" style={{ "--d": "0.05s" } as React.CSSProperties}>
         {t.todaysFocus}: {cat.title[lang]}
       </p>
 
-      <div className="clay-card p-8">
+      <div className="clay-card p-8 animate-fade-up" style={{ "--d": "0.1s" } as React.CSSProperties}>
         <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.whichWordMeans}</p>
         <p className="mt-2 font-heading text-3xl font-bold sm:text-4xl">{promptText}</p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2" role="group" aria-label={t.chooseAnswer}>
-          {q.options.map((opt) => {
+          {q.options.map((opt, i) => {
             const isCorrect = opt.en === q.prompt.en;
             const isPicked = picked === opt.en;
             let cls = "bg-card text-ink hover:bg-primary-soft/20";
@@ -166,7 +166,8 @@ export default function DailyPage() {
                 key={opt.en}
                 onClick={() => pick(opt.en)}
                 disabled={!!picked}
-                className={`clay-btn px-5 py-4 text-lg font-bold ${cls}`}
+                style={{ "--d": `${0.15 + i * 0.05}s` } as React.CSSProperties}
+                className={`clay-btn animate-pop px-5 py-4 text-lg font-bold ${cls}`}
               >
                 {opt.en}
               </button>
@@ -187,8 +188,8 @@ export default function DailyPage() {
             </p>
             <div className="flex gap-2">
               <SpeakButton text={q.prompt.en} label={t.listen} />
-              <button onClick={next} className="clay-btn bg-primary px-6 py-2 font-bold text-white hover:bg-primary/90">
-                {t.next} →
+              <button onClick={next} className="group clay-btn bg-primary px-6 py-2 font-bold text-white hover:bg-primary/90">
+                {t.next} <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
               </button>
             </div>
           </div>

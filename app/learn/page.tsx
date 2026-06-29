@@ -50,27 +50,39 @@ export default function LearnHubPage() {
 
   return (
     <div>
-      <h1 className="mb-1 font-heading text-3xl font-bold text-primary">{t.lessons}</h1>
-      <p className="mb-5 font-semibold text-ink/60">{t.autoHint}</p>
+      <h1 className="mb-1 font-heading text-3xl font-bold text-primary text-gradient animate-fade-up">{t.lessons}</h1>
+      <p
+        className="mb-5 font-semibold text-ink/60 animate-fade-up"
+        style={{ "--d": "0.05s" } as React.CSSProperties}
+      >
+        {t.autoHint}
+      </p>
 
       {/* Onboarding CTA */}
       {profile && !onboarded && (
-        <div className="clay-card mb-5 flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className="clay-card mb-5 flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between animate-fade-up"
+          style={{ "--d": "0.1s" } as React.CSSProperties}
+        >
           <div>
             <p className="font-heading text-lg font-bold text-cta-dark">👋 {t.placementTitle}</p>
             <p className="text-sm font-semibold text-ink/70">{t.placementIntro}</p>
           </div>
           <Link
             href="/start"
-            className="clay-btn shrink-0 bg-cta px-5 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
+            className="clay-btn group shrink-0 bg-cta px-5 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
           >
-            {t.getStarted} →
+            {t.getStarted}{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         </div>
       )}
 
       {/* Stage tabs */}
-      <section className="mb-4 text-center">
+      <section
+        className="mb-4 text-center animate-fade-up"
+        style={{ "--d": "0.15s" } as React.CSSProperties}
+      >
         <p className="mb-2 text-sm font-bold uppercase tracking-wide text-ink/50">{t.chooseStage}</p>
         <LevelTabs />
         <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-semibold">
@@ -85,7 +97,10 @@ export default function LearnHubPage() {
 
       {/* Recommendation */}
       {recCat && (
-        <div className="clay-card mb-6 mt-2 flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className="clay-card mb-6 mt-2 flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between animate-fade-up"
+          style={{ "--d": "0.2s" } as React.CSSProperties}
+        >
           <div>
             <p className="font-heading text-lg font-bold text-cta-dark">
               💡 {t.recommendTitle}: {recCat.title[lang]}
@@ -94,9 +109,10 @@ export default function LearnHubPage() {
           </div>
           <Link
             href={`/learn/${recCat.slug}`}
-            className="clay-btn shrink-0 bg-cta px-5 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
+            className="clay-btn group shrink-0 bg-cta px-5 py-2.5 text-center font-bold text-white shadow-clay-green hover:bg-cta-dark"
           >
-            {t.practiceNow} →
+            {t.practiceNow}{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         </div>
       )}
@@ -105,11 +121,15 @@ export default function LearnHubPage() {
         className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         aria-label={t.lessons}
       >
-        {categories.map((c) => {
+        {categories.map((c, i) => {
           const lv = levelFor(c.slug);
           const mastery = profile ? masteryPercent(c.slug, profile) : 0;
           return (
-            <div key={c.slug} className="clay-card flex flex-col gap-4 p-6">
+            <div
+              key={c.slug}
+              className="clay-card flex flex-col gap-4 p-6 animate-pop"
+              style={{ "--d": `${0.05 + i * 0.05}s` } as React.CSSProperties}
+            >
               <div className="flex items-center gap-3">
                 <span className="clay-btn inline-flex rounded-2xl bg-primary-soft/20 p-3 text-primary">
                   <CategoryIcon icon={c.icon} />

@@ -119,18 +119,19 @@ export default function ScenarioChatPage({
   if (finished) {
     return (
       <div className="mx-auto max-w-md text-center">
-        <div className="clay-card p-10">
-          <p className="my-2 text-6xl">{scenario.emoji}</p>
+        <div className="clay-card animate-pop p-10">
+          <p className="float-slow my-2 text-6xl">{scenario.emoji}</p>
           <p className="font-heading text-2xl font-bold text-cta-dark">{t.practiceComplete}</p>
           <p className="mt-2 font-heading text-4xl font-bold text-primary">+{earned} {t.xp}</p>
           <div className="mt-6 flex flex-col gap-3">
             <Link
               href="/scenarios"
-              className="clay-btn bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
+              className="clay-btn animate-fade-up bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
+              style={{ "--d": "0.1s" } as React.CSSProperties}
             >
               {t.scenariosTitle}
             </Link>
-            <Link href="/" className="clay-btn bg-card px-6 py-3 font-bold text-ink hover:bg-primary-soft/20">
+            <Link href="/" className="clay-btn animate-fade-up bg-card px-6 py-3 font-bold text-ink hover:bg-primary-soft/20" style={{ "--d": "0.15s" } as React.CSSProperties}>
               {t.backToHome}
             </Link>
           </div>
@@ -143,15 +144,15 @@ export default function ScenarioChatPage({
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col" style={{ minHeight: "75vh" }}>
-      <div className="mb-3 flex items-center gap-2">
-        <span className="text-3xl" aria-hidden="true">{scenario.emoji}</span>
+      <div className="animate-fade-up mb-3 flex items-center gap-2">
+        <span className="float-slow text-3xl" aria-hidden="true">{scenario.emoji}</span>
         <div>
-          <h1 className="font-heading text-xl font-bold text-primary sm:text-2xl">{scenario.title[lang]}</h1>
+          <h1 className="text-gradient font-heading text-xl font-bold text-primary sm:text-2xl">{scenario.title[lang]}</h1>
           <p className="text-sm font-semibold text-ink/60">🎯 {t.yourGoal}: {scenario.goal[lang]}</p>
         </div>
       </div>
 
-      <div className="clay-card flex flex-1 flex-col gap-3 overflow-y-auto p-4 sm:p-6">
+      <div className="clay-card animate-fade-up flex flex-1 flex-col gap-3 overflow-y-auto p-4 sm:p-6" style={{ "--d": "0.08s" } as React.CSSProperties}>
         {messages.map((m, i) =>
           m.role === "user" ? (
             <div

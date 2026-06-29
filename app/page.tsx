@@ -97,7 +97,16 @@ export default function DashboardPage() {
 
   // First render (SSR / pre-hydration) shows a calm skeleton.
   if (!profile || !game || !learner) {
-    return <div className="clay-card h-48 animate-pulse rounded-clay" aria-hidden="true" />;
+    return (
+      <div className="space-y-6" aria-hidden="true">
+        <div className="skeleton clay-card h-20" />
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="skeleton clay-card h-32" />
+          <div className="skeleton clay-card h-32 sm:col-span-2" />
+        </div>
+        <div className="skeleton clay-card h-40" />
+      </div>
+    );
   }
 
   const onboarded = isOnboarded(profile);
@@ -122,8 +131,8 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section>
-        <h1 className="font-heading text-3xl font-bold text-primary sm:text-4xl">
+      <section className="animate-fade-up">
+        <h1 className="text-gradient font-heading text-3xl font-bold sm:text-4xl">
           {greeting(learner.name, lang)}
         </h1>
         <p className="mt-1 font-semibold text-ink/70">{t.dashSub}</p>
@@ -131,7 +140,7 @@ export default function DashboardPage() {
 
       {/* Onboarding CTA */}
       {!onboarded && (
-        <div className="clay-card flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="animate-fade-up clay-card flex flex-col gap-3 border-l-4 border-cta p-5 sm:flex-row sm:items-center sm:justify-between" style={{ "--d": "0.05s" } as React.CSSProperties}>
           <div>
             <p className="font-heading text-lg font-bold text-cta-dark">👋 {t.placementTitle}</p>
             <p className="text-sm font-semibold text-ink/70">{t.placementIntro}</p>
@@ -146,7 +155,7 @@ export default function DashboardPage() {
       )}
 
       {/* Top stats: daily goal ring + streak/xp/rank */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="animate-fade-up grid gap-4 sm:grid-cols-3" style={{ "--d": "0.1s" } as React.CSSProperties}>
         <div className="clay-card flex items-center gap-4 p-5 sm:col-span-1">
           <RingProgress value={goal > 0 ? todayXp / goal : 0} size={96} stroke={10}>
             <span className="font-heading text-xl font-bold text-cta-dark">{todayXp}</span>
@@ -175,32 +184,39 @@ export default function DashboardPage() {
       {!dailyDone && (
         <Link
           href="/daily"
-          className="clay-btn flex items-center justify-between gap-3 bg-cta p-5 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+          className="group animate-fade-up clay-btn flex items-center justify-between gap-3 bg-cta p-5 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+          style={{ "--d": "0.15s" } as React.CSSProperties}
         >
           <span className="flex items-center gap-3">
-            <span className="text-2xl" aria-hidden="true">🔥</span>
+            <span className="float-slow text-2xl" aria-hidden="true">🔥</span>
             <span>
               <span className="block font-heading text-lg">{t.dailyTitle}</span>
               <span className="block text-sm font-semibold text-white/85">{t.dailyIntro}</span>
             </span>
           </span>
-          <span aria-hidden="true">→</span>
+          <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
         </Link>
       )}
 
       {/* Module launcher */}
-      <section>
+      <section className="animate-fade-up" style={{ "--d": "0.2s" } as React.CSSProperties}>
         <h2 className="mb-3 font-heading text-xl font-bold text-ink">{t.modulesTitle}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {MODULES.map((m) => (
+          {MODULES.map((m, i) => (
             <Link
               key={m.href}
               href={m.href}
-              className={`clay-card flex flex-col gap-1 p-4 transition hover:-translate-y-0.5 ${
+              className={`group animate-pop clay-card clay-card--interactive flex flex-col gap-1 p-4 ${
                 m.accent ? "border-l-4 border-cta" : ""
               }`}
+              style={{ "--d": `${0.25 + i * 0.05}s` } as React.CSSProperties}
             >
-              <span className="text-3xl" aria-hidden="true">{m.emoji}</span>
+              <span
+                className="text-3xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"
+                aria-hidden="true"
+              >
+                {m.emoji}
+              </span>
               <span className="font-heading font-bold text-ink">{m.title[lang]}</span>
               <span className="text-xs font-semibold text-ink/55">{m.blurb[lang]}</span>
             </Link>
@@ -209,14 +225,17 @@ export default function DashboardPage() {
       </section>
 
       {/* Weekly activity */}
-      <section className="clay-card p-5">
+      <section className="animate-fade-up clay-card p-5" style={{ "--d": "0.3s" } as React.CSSProperties}>
         <h2 className="mb-3 font-heading text-lg font-bold text-ink">{t.weeklyActivity}</h2>
         <div className="flex items-end justify-between gap-2" style={{ height: 96 }}>
-          {week.map((d) => (
-            <div key={d.day} className="flex flex-1 flex-col items-center justify-end gap-1">
+          {week.map((d, i) => (
+            <div key={d.day} className="group flex flex-1 flex-col items-center justify-end gap-1">
               <div
-                className="w-full rounded-t-lg bg-cta/80"
-                style={{ height: `${Math.max(4, (d.xp / weekMax) * 76)}px` }}
+                className="grow-bar w-full rounded-t-lg bg-cta/80 transition-colors duration-200 group-hover:bg-cta"
+                style={{
+                  height: `${Math.max(4, (d.xp / weekMax) * 76)}px`,
+                  "--d": `${0.35 + i * 0.06}s`,
+                } as React.CSSProperties}
                 title={`${d.xp} XP`}
               />
               <span className="text-[10px] font-bold text-ink/40">{d.day.slice(8)}</span>
@@ -227,7 +246,7 @@ export default function DashboardPage() {
 
       {/* Weak / strong + recommendation */}
       {(weak || strong) && (
-        <section className="grid gap-4 sm:grid-cols-2">
+        <section className="animate-fade-up grid gap-4 sm:grid-cols-2" style={{ "--d": "0.35s" } as React.CSSProperties}>
           {weak && (
             <div className="clay-card p-5">
               <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.weakAreas}</p>
@@ -235,9 +254,10 @@ export default function DashboardPage() {
               <p className="text-sm font-semibold text-ink/60">{masteryPercent(weak.slug, profile)}% {t.mastery}</p>
               <Link
                 href={`/learn/${rec?.slug ?? weak.slug}`}
-                className="clay-btn mt-3 inline-flex bg-cta px-4 py-2 text-sm font-bold text-white shadow-clay-green hover:bg-cta-dark"
+                className="group clay-btn mt-3 inline-flex items-center gap-1 bg-cta px-4 py-2 text-sm font-bold text-white shadow-clay-green hover:bg-cta-dark"
               >
-                {t.practiceNow} →
+                {t.practiceNow}
+                <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
               </Link>
             </div>
           )}
@@ -252,17 +272,22 @@ export default function DashboardPage() {
       )}
 
       {/* Badges */}
-      <section className="clay-card p-5">
+      <section className="animate-fade-up clay-card p-5" style={{ "--d": "0.4s" } as React.CSSProperties}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-heading text-lg font-bold text-ink">{t.badgesTitle}</h2>
-          <Link href="/progress" className="text-sm font-bold text-primary hover:underline">
-            {t.viewProgress} →
+          <Link href="/progress" className="group inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
+            {t.viewProgress}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         </div>
         {badges.length ? (
           <div className="flex flex-wrap gap-3">
             {badges.map((b) => (
-              <div key={b.id} className="flex flex-col items-center gap-1" title={b.desc[lang]}>
+              <div
+                key={b.id}
+                className="flex cursor-default flex-col items-center gap-1 transition-transform duration-200 hover:-translate-y-1"
+                title={b.desc[lang]}
+              >
                 <span className="text-3xl" aria-hidden="true">{b.emoji}</span>
                 <span className="text-xs font-bold text-ink/70">{b.title[lang]}</span>
               </div>

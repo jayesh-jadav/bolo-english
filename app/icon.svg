@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818CF8"/>
+      <stop offset="0.55" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 7h36a8 8 0 0 1 8 8v25a8 8 0 0 1-8 8H30l-11.2 9.6A2 2 0 0 1 15.5 56v-4.9A8 8 0 0 1 8 43.2V15a8 8 0 0 1 8-8Z" fill="url(#g)"/>
+  <text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="32" fill="#ffffff">B</text>
+  <circle cx="48.5" cy="16.5" r="6" fill="#22C55E" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

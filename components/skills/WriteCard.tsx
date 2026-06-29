@@ -38,9 +38,9 @@ export default function WriteCard({
         <p className="text-2xl font-bold">{meaning}</p>
         <button
           onClick={() => speak(item.en)}
-          className="clay-btn mt-3 inline-flex bg-cta px-4 py-2 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+          className="clay-btn group mt-3 inline-flex bg-cta px-4 py-2 font-bold text-white shadow-clay-green hover:bg-cta-dark"
         >
-          🔊 {t.playAgain}
+          <span className="inline-block transition-transform duration-300 group-hover:scale-110">🔊</span> {t.playAgain}
         </button>
       </div>
 

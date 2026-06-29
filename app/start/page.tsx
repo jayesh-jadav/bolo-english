@@ -38,10 +38,10 @@ function Shell({
 }) {
   return (
     <div className="mx-auto max-w-xl">
-      <div className="mb-6 text-center">
-        <h1 className="font-heading text-3xl font-bold text-primary">{heading}</h1>
+      <div className="mb-6 text-center animate-fade-up">
+        <h1 className="font-heading text-3xl font-bold text-primary text-gradient">{heading}</h1>
       </div>
-      <div className="clay-card p-8">
+      <div className="clay-card p-8 animate-fade-up" style={{ "--d": "0.08s" } as React.CSSProperties}>
         <div className="mb-6 flex justify-center gap-2">
           {Array.from({ length: totalSteps }).map((_, i) => (
             <span
@@ -50,7 +50,7 @@ function Shell({
             />
           ))}
         </div>
-        <p className="text-center font-heading text-2xl font-bold">{title}</p>
+        <p className="text-center font-heading text-2xl font-bold animate-fade-up" style={{ "--d": "0.12s" } as React.CSSProperties}>{title}</p>
         <div className="mt-6">{children}</div>
       </div>
     </div>
@@ -117,11 +117,12 @@ export default function StartPage() {
     return (
       <Shell {...shellProps} title={current.q[lang]}>
         <div className="grid gap-3">
-          {current.options.map((opt) => (
+          {current.options.map((opt, i) => (
             <button
               key={opt.value}
               onClick={() => answerPlacement(current.key, opt.value)}
-              className="clay-btn bg-card px-5 py-4 text-lg font-bold text-ink hover:bg-primary-soft/20"
+              style={{ "--d": `${i * 0.05}s` } as React.CSSProperties}
+              className="clay-btn clay-card--interactive group animate-pop bg-card px-5 py-4 text-lg font-bold text-ink hover:bg-primary-soft/20"
             >
               {opt.label[lang]}
             </button>
@@ -150,9 +151,9 @@ export default function StartPage() {
           />
           <button
             type="submit"
-            className="clay-btn bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+            className="group clay-btn bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
           >
-            {t.next} →
+            {t.next} <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </button>
           <button
             type="button"
@@ -170,13 +171,14 @@ export default function StartPage() {
     return (
       <Shell {...shellProps} title={t.askGoal}>
         <div className="grid gap-3">
-          {GOALS.map((g) => (
+          {GOALS.map((g, i) => (
             <button
               key={g}
               onClick={() => chooseGoal(g)}
-              className="clay-btn flex items-center gap-3 bg-card px-5 py-4 text-lg font-bold text-ink hover:bg-primary-soft/20"
+              style={{ "--d": `${i * 0.05}s` } as React.CSSProperties}
+              className="clay-btn clay-card--interactive group animate-pop flex items-center gap-3 bg-card px-5 py-4 text-lg font-bold text-ink hover:bg-primary-soft/20"
             >
-              <span className="text-2xl" aria-hidden="true">{goalEmoji[g]}</span>
+              <span className="text-2xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" aria-hidden="true">{goalEmoji[g]}</span>
               {goalLabel[g][lang]}
             </button>
           ))}
@@ -189,13 +191,14 @@ export default function StartPage() {
     return (
       <Shell {...shellProps} title={t.askTime}>
         <div className="grid grid-cols-2 gap-3">
-          {TIME_OPTIONS.map((m) => (
+          {TIME_OPTIONS.map((m, i) => (
             <button
               key={m}
               onClick={() => chooseTime(m)}
-              className="clay-btn bg-card px-5 py-6 text-center font-bold text-ink hover:bg-primary-soft/20"
+              style={{ "--d": `${i * 0.05}s` } as React.CSSProperties}
+              className="clay-btn clay-card--interactive group animate-pop bg-card px-5 py-6 text-center font-bold text-ink hover:bg-primary-soft/20"
             >
-              <span className="block font-heading text-3xl text-primary">{m}</span>
+              <span className="block font-heading text-3xl text-primary transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{m}</span>
               <span className="text-sm text-ink/60">{t.minPerDay}</span>
             </button>
           ))}
@@ -207,18 +210,18 @@ export default function StartPage() {
   // result
   return (
     <div className="mx-auto max-w-md text-center">
-      <div className="clay-card p-10">
+      <div className="clay-card p-10 animate-fade-up">
         <p className="text-lg font-bold text-ink/60">{t.weStartYou}</p>
-        <p className="my-4 text-6xl">{stage ? levelEmoji[stage] : "🎉"}</p>
+        <p className="my-4 text-6xl float-slow">{stage ? levelEmoji[stage] : "🎉"}</p>
         <p className="font-heading text-3xl font-bold text-primary">
           {stage ? levelLabel[stage][lang] : ""}
         </p>
         {stage && <p className="mt-1 font-semibold text-ink/60">{levelAge[stage][lang]}</p>}
         <button
           onClick={() => router.push("/")}
-          className="clay-btn mt-8 w-full bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
+          className="group clay-btn mt-8 w-full bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"
         >
-          {t.startLearning} →
+          {t.startLearning} <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
         </button>
       </div>
     </div>

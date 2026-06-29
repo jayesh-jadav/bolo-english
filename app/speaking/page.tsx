@@ -103,10 +103,10 @@ export default function SpeakingPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 font-heading text-2xl font-bold text-primary sm:text-3xl">{t.speakingTitle}</h1>
-      <p className="mb-5 font-semibold text-ink/70">{t.speakingIntro}</p>
+      <h1 className="mb-1 text-gradient font-heading text-2xl font-bold text-primary sm:text-3xl animate-fade-up">{t.speakingTitle}</h1>
+      <p className="mb-5 font-semibold text-ink/70 animate-fade-up" style={{ "--d": "0.1s" } as React.CSSProperties}>{t.speakingIntro}</p>
 
-      <div className="clay-card p-8 text-center">
+      <div className="clay-card p-8 text-center animate-fade-up" style={{ "--d": "0.2s" } as React.CSSProperties}>
         <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.readAloud}</p>
         <p className="mt-3 font-heading text-2xl font-bold text-ink sm:text-3xl">{sentence}</p>
         <div className="mt-4 flex justify-center">
@@ -134,7 +134,7 @@ export default function SpeakingPage() {
       </div>
 
       {heard !== null && score && (
-        <div className="clay-card mt-5 p-6" aria-live="polite">
+        <div className="clay-card mt-5 p-6 animate-fade-up" aria-live="polite">
           <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.youSaid}</p>
           <p className="mt-1 text-xl font-bold text-ink">{heard}</p>
 
@@ -152,9 +152,10 @@ export default function SpeakingPage() {
 
           <button
             onClick={nextSentence}
-            className="clay-btn mt-5 w-full bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
+            className="clay-btn group mt-5 w-full bg-primary px-6 py-3 font-bold text-white hover:bg-primary/90"
           >
-            {t.nextSentence} →
+            {t.nextSentence}{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </button>
         </div>
       )}
