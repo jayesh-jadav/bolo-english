@@ -2,6 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest } from "next/server";
 import { getScenario } from "@/lib/scenarios";
 import { levelPrompt } from "@/lib/levels";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,9 @@ const NATIVE: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
+  const rl = rateLimit(`scenario:${clientIp(req)}`, 30);
+  if (!rl.ok) return tooMany(rl.retryAfter);
+
   if (!process.env.GEMINI_API_KEY) {
     return Response.json({ error: "missing_api_key" }, { status: 503 });
   }

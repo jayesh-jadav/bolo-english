@@ -36,10 +36,23 @@ const MODULES: Module[] = [
     accent: true,
   },
   {
+    href: "/interview",
+    emoji: "🎤",
+    title: { en: "Interview Prep", gu: "ઇન્ટરવ્યૂ તૈયારી", hi: "इंटरव्यू तैयारी" },
+    blurb: { en: "Mock interviews + feedback", gu: "મોક ઇન્ટરવ્યૂ + ફીડબેક", hi: "मॉक इंटरव्यू + फीडबैक" },
+    accent: true,
+  },
+  {
     href: "/coach",
     emoji: "🧑‍🏫",
     title: { en: "AI Coach", gu: "AI કોચ", hi: "AI कोच" },
     blurb: { en: "Fix your sentences", gu: "વાક્યો સુધારો", hi: "वाक्य सुधारें" },
+  },
+  {
+    href: "/write",
+    emoji: "📝",
+    title: { en: "Writing Help", gu: "લેખન સહાય", hi: "लेखन सहायता" },
+    blurb: { en: "Polish emails & chat", gu: "ઈમેલ સુધારો", hi: "ईमेल सुधारें" },
   },
   {
     href: "/scenarios",
@@ -170,7 +183,14 @@ export default function DashboardPage() {
         </div>
 
         <div className="clay-card flex items-center justify-around gap-2 p-5 sm:col-span-2">
-          <Stat emoji="🔥" value={game.streak} label={t.dayStreak} />
+          <div className="text-center">
+            <p className="text-2xl" aria-hidden="true">🔥</p>
+            <p className="font-heading text-2xl font-bold text-ink">{game.streak}</p>
+            <p className="text-xs font-bold text-ink/50">
+              {t.dayStreak}
+              {game.freezes > 0 && <span title="Streak freezes"> · ❄️{game.freezes}</span>}
+            </p>
+          </div>
           <Stat emoji="⚡" value={game.xp} label={t.xp} />
           <div className="text-center">
             <p className="text-2xl">🏅</p>

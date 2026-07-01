@@ -35,7 +35,7 @@ export const scenarios: Scenario[] = [
       gu: "તમારા અને તમારા કામ વિશે ઇન્ટરવ્યૂઅરના સવાલોના જવાબ આપો.",
       hi: "अपने और अपने काम के बारे में इंटरव्यूअर के सवालों के जवाब दें।",
     },
-    level: "everyday",
+    level: "professional",
     opener: "Good morning! Please have a seat. So, tell me a little about yourself.",
     goal: {
       en: "Introduce yourself and your experience clearly.",
@@ -54,7 +54,7 @@ export const scenarios: Scenario[] = [
       gu: "HR સાથે પગાર, નોટિસ પીરિયડ અને જોઇનિંગ વિશે વાત કરો.",
       hi: "HR के साथ सैलरी, नोटिस पीरियड और जॉइनिंग पर बात करें।",
     },
-    level: "everyday",
+    level: "professional",
     opener: "Hi, welcome! Congratulations on clearing the technical round. Shall we discuss a few details?",
     goal: {
       en: "Talk about expectations and ask polite questions.",
@@ -73,7 +73,7 @@ export const scenarios: Scenario[] = [
       gu: "તમારું રોજનું અપડેટ આપો: ગઈકાલ, આજે અને કોઈ અડચણ.",
       hi: "अपना डेली अपडेट दें: कल, आज और कोई रुकावट।",
     },
-    level: "fluent",
+    level: "conversational",
     opener: "Morning team! Let's do a quick standup. Go ahead, what did you work on yesterday?",
     goal: {
       en: "Report your progress in 2-3 clear sentences.",
@@ -92,7 +92,7 @@ export const scenarios: Scenario[] = [
       gu: "ક્લાયન્ટને શું જોઈએ છે તે સમજો અને તમારી યોજના સમજાવો.",
       hi: "समझें कि क्लाइंट को क्या चाहिए और अपनी योजना बताएं।",
     },
-    level: "fluent",
+    level: "advanced",
     opener: "Thanks for joining. We're excited about this project — can you walk me through how you'd approach it?",
     goal: {
       en: "Sound confident and professional with a client.",
@@ -111,7 +111,7 @@ export const scenarios: Scenario[] = [
       gu: "ખોરાક ઓર્ડર કરો, મેનૂ વિશે પૂછો અને બિલ ચૂકવો.",
       hi: "खाना ऑर्डर करें, मेन्यू के बारे में पूछें और बिल चुकाएं।",
     },
-    level: "everyday",
+    level: "elementary",
     opener: "Good evening! Welcome. Here's your menu — can I get you something to drink first?",
     goal: {
       en: "Order a meal politely and ask questions.",
@@ -130,7 +130,7 @@ export const scenarios: Scenario[] = [
       gu: "ચેક-ઇન કરો, સુરક્ષાના સવાલોના જવાબ આપો અને ગેટ શોધો.",
       hi: "चेक-इन करें, सुरक्षा सवालों के जवाब दें और गेट ढूंढें।",
     },
-    level: "everyday",
+    level: "elementary",
     opener: "Hello, may I see your passport and ticket, please? Where are you flying to today?",
     goal: {
       en: "Handle check-in and answer travel questions.",
@@ -149,7 +149,7 @@ export const scenarios: Scenario[] = [
       gu: "હોટેલમાં ચેક-ઇન કરો અને રૂમ તથા સુવિધાઓ વિશે પૂછો.",
       hi: "होटल में चेक-इन करें और कमरे व सुविधाओं के बारे में पूछें।",
     },
-    level: "everyday",
+    level: "elementary",
     opener: "Welcome to our hotel! Do you have a reservation with us?",
     goal: {
       en: "Check in and ask about hotel facilities.",
@@ -168,7 +168,7 @@ export const scenarios: Scenario[] = [
       gu: "સાઇઝ અને કિંમત પૂછો, અને શું ખરીદવું તે નક્કી કરો.",
       hi: "साइज़ और कीमत पूछें, और तय करें क्या खरीदना है।",
     },
-    level: "srkg",
+    level: "foundation",
     opener: "Hi there! Looking for anything in particular today?",
     goal: {
       en: "Ask about price and size, then buy something.",

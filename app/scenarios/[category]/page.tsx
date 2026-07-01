@@ -11,6 +11,17 @@ import { recordActivity } from "@/lib/gamification";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
+type ReviewResult = {
+  fluency: number;
+  grammar: number;
+  relevance: number;
+  overall: number;
+  summary: string;
+  tips: string[];
+  rewriteOriginal: string;
+  rewriteBetter: string;
+};
+
 type SpeechRecognitionLike = {
   lang: string;
   interimResults: boolean;
@@ -49,6 +60,8 @@ export default function ScenarioChatPage({
   const [listening, setListening] = useState(false);
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(0);
+  const [scoring, setScoring] = useState(false);
+  const [review, setReview] = useState<ReviewResult | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
 
@@ -108,21 +121,98 @@ export default function ScenarioChatPage({
     rec.start();
   };
 
-  const finish = () => {
+  const finish = async () => {
+    if (scoring || !scenario) return;
     const turns = messages.filter((m) => m.role === "user").length;
-    const xp = Math.min(40, 8 + turns * 4);
+    if (!turns) return;
+    setScoring(true);
+
+    // Fallback XP (used if the AI scorecard is unavailable).
+    let xp = Math.min(40, 8 + turns * 4);
+    let rev: ReviewResult | null = null;
+    try {
+      const res = await fetch("/api/scenario-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, scenarioId: scenario.id, messages }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as ReviewResult & { error?: string };
+        if (typeof data.overall === "number") {
+          rev = data;
+          xp = Math.round(10 + (data.overall / 100) * 30); // 10-40 by quality
+        }
+      }
+    } catch {
+      /* keep fallback XP, no scorecard */
+    }
+
     recordActivity(xp);
     setEarned(xp);
+    setReview(rev);
+    setScoring(false);
     setFinished(true);
   };
 
   if (finished) {
     return (
-      <div className="mx-auto max-w-md text-center">
-        <div className="clay-card animate-pop p-10">
-          <p className="float-slow my-2 text-6xl">{scenario.emoji}</p>
+      <div className="mx-auto max-w-lg">
+        <div className="clay-card animate-pop p-6 text-center sm:p-8">
+          <p className="float-slow my-1 text-5xl">{scenario.emoji}</p>
           <p className="font-heading text-2xl font-bold text-cta-dark">{t.practiceComplete}</p>
-          <p className="mt-2 font-heading text-4xl font-bold text-primary">+{earned} {t.xp}</p>
+          <p className="mt-1 font-heading text-4xl font-bold text-primary">+{earned} {t.xp}</p>
+
+          {review && (
+            <div className="mt-6 text-left">
+              <p className="mb-3 text-center text-sm font-bold uppercase tracking-wide text-ink/50">{t.scorecardTitle}</p>
+              <div className="grid grid-cols-3 gap-3">
+                <Metric label={t.fluencyLabel} value={review.fluency} />
+                <Metric label={t.grammarLabel} value={review.grammar} />
+                <Metric label={t.relevanceLabel} value={review.relevance} />
+              </div>
+
+              <div className="mt-4 rounded-2xl bg-cta/10 p-4 text-center">
+                <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.overallLabel}</p>
+                <p className="font-heading text-4xl font-bold text-cta-dark">{review.overall}</p>
+              </div>
+
+              {review.summary && (
+                <p className="mt-4 font-semibold text-ink/80">{review.summary}</p>
+              )}
+
+              {Array.isArray(review.tips) && review.tips.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.scorecardTips}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {review.tips.map((tip, i) => (
+                      <li key={i} className="flex gap-2 font-semibold text-ink/80">
+                        <span className="text-cta-dark" aria-hidden="true">→</span>
+                        <span>{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {review.rewriteOriginal && review.rewriteBetter && (
+                <div className="mt-4 rounded-2xl bg-primary-soft/15 p-4">
+                  <p className="text-sm font-bold uppercase tracking-wide text-ink/50">{t.scorecardRewrite}</p>
+                  <p className="mt-1 font-semibold text-ink/50 line-through">{review.rewriteOriginal}</p>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <p className="font-heading text-lg font-bold text-primary">{review.rewriteBetter}</p>
+                    <button
+                      onClick={() => speak(review.rewriteBetter)}
+                      className="shrink-0 text-cta-dark"
+                      aria-label={t.listen}
+                    >
+                      🔊
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="mt-6 flex flex-col gap-3">
             <Link
               href="/scenarios"
@@ -215,11 +305,24 @@ export default function ScenarioChatPage({
 
       <button
         onClick={finish}
-        disabled={messages.filter((m) => m.role === "user").length === 0}
+        disabled={scoring || messages.filter((m) => m.role === "user").length === 0}
         className="clay-btn mt-3 bg-card px-6 py-2.5 font-bold text-primary hover:bg-primary-soft/20 disabled:opacity-40"
       >
-        {t.finishPractice}
+        {scoring ? t.scoring : t.finishPractice}
       </button>
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: number }) {
+  const v = Math.max(0, Math.min(100, Math.round(value)));
+  return (
+    <div className="text-center">
+      <div className="mx-auto flex h-20 w-full max-w-[64px] items-end overflow-hidden rounded-xl bg-bg">
+        <div className="w-full rounded-t-xl bg-cta/80 transition-all" style={{ height: `${v}%` }} />
+      </div>
+      <p className="mt-1 font-heading text-lg font-bold text-ink">{v}</p>
+      <p className="text-xs font-bold text-ink/50">{label}</p>
     </div>
   );
 }

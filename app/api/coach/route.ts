@@ -1,5 +1,6 @@
 import { GoogleGenerativeAI, SchemaType, type Schema } from "@google/generative-ai";
 import { NextRequest } from "next/server";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
@@ -45,13 +46,21 @@ const responseSchema = {
       type: SchemaType.STRING,
       description: "A short, simple follow-up question in English to continue the conversation",
     },
+    errorTag: {
+      type: SchemaType.STRING,
+      description:
+        "The single main grammar error category — exactly one of: articles, tense, prepositions, word-order, subject-verb, plurals, vocabulary, spelling, other. Use \"other\" if the sentence was already correct.",
+    },
   },
-  required: ["corrected", "isCorrect", "explanation", "word", "wordMeaning", "followUp"],
+  required: ["corrected", "isCorrect", "explanation", "word", "wordMeaning", "followUp", "errorTag"],
 } satisfies Schema;
 
 const MODELS = ["gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.5-flash"];
 
 export async function POST(req: NextRequest) {
+  const rl = rateLimit(`coach:${clientIp(req)}`, 20);
+  if (!rl.ok) return tooMany(rl.retryAfter);
+
   let body: { lang?: string; text?: string };
   try {
     body = await req.json();
@@ -68,15 +77,16 @@ export async function POST(req: NextRequest) {
   }
 
   const nativeName = NATIVE.lang[lang];
-  const prompt = `A learner whose native language is ${nativeName} wrote this English sentence:
+  const prompt = `A working professional whose native language is ${nativeName} wrote this English sentence:
 """${text}"""
-Act as a warm, encouraging English teacher.
-- "corrected": rewrite it as correct, natural English (keep their meaning). If it is already correct, repeat it unchanged.
+Act as a sharp, professional English coach (their goal: fluent speaking, professional writing, fewer grammar mistakes). Do not treat them as a beginner or child.
+- "corrected": rewrite it as correct, natural, professional English (keep their meaning). If it is already correct, repeat it unchanged.
 - "isCorrect": whether the original was already correct.
-- "explanation": in simple ${nativeName}, explain the single most important fix in one or two short sentences. Avoid heavy grammar jargon.
-- "word": one useful new English word connected to the topic.
+- "explanation": in clear ${nativeName}, name the grammar rule or issue and explain the single most important fix in one or two short sentences. It is fine to use grammar terms, but keep it clear.
+- "word": one useful English word or phrase they could use in a professional / workplace context related to the sentence.
 - "wordMeaning": that word's meaning in ${nativeName}.
-- "followUp": one short, simple English question to keep the learner talking.`;
+- "followUp": one short English question to keep the learner practising, ideally in a work context.
+- "errorTag": the single main grammar error category — exactly one of: articles, tense, prepositions, word-order, subject-verb, plurals, vocabulary, spelling, other. Use "other" if the sentence was already correct.`;
 
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
@@ -97,7 +107,9 @@ Act as a warm, encouraging English teacher.
       }
     } catch (err) {
       const status = (err as { status?: number })?.status;
-      if (status === 429) continue;
+      // Retry with the next model on rate-limit (429) or transient server
+      // errors (5xx, e.g. 503 "high demand"); give up on client errors.
+      if (status === 429 || (typeof status === "number" && status >= 500)) continue;
       console.error("coach route error:", err);
       break;
     }

@@ -38,7 +38,7 @@ export default function LearnPage({
   const [skill, setSkill] = useState<Skill>("read");
   const [profile] = useState(() => loadProfile());
 
-  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "prekg");
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "conversational");
   const count = adaptiveCount(getPace(profile));
   const { items, loading, reload } = useLessonItems(cat, level, count);
 

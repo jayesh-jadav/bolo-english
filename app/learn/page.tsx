@@ -38,7 +38,7 @@ export default function LearnHubPage() {
   }, []);
 
   const levelFor = (slug: string): Level =>
-    choice ?? (profile ? getProgress(slug, profile).level : "prekg");
+    choice ?? (profile ? getProgress(slug, profile).level : "conversational");
 
   const onboarded = profile ? isOnboarded(profile) : true;
 

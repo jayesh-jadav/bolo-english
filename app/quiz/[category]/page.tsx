@@ -55,7 +55,7 @@ export default function QuizPage({
   const [newBadges, setNewBadges] = useState<Badge[]>([]);
   const [profile, setProfile] = useState(() => loadProfile());
 
-  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "prekg");
+  const level: Level = choice ?? (cat ? getProgress(cat.slug, profile).level : "conversational");
   const count = adaptiveCount(getPace(profile));
   const { items, loading, reload } = useLessonItems(cat, level, count);
 

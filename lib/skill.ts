@@ -51,7 +51,7 @@ export type RecordResult = {
   pace: Pace;
 };
 
-const KEY = "bolo-skill-v2"; // v2: graded stage ladder (was 3-level)
+const KEY = "bolo-skill-v3"; // v3: professional CEFR ladder (was child-grade stages)
 
 const PROMOTE_AT = 80; // avg accuracy % to move up a stage
 const DEMOTE_AT = 40; // avg accuracy % to drop back a stage
@@ -62,11 +62,11 @@ const emptyProfile = (): Profile => ({
   totalQuizzes: 0,
   totalCorrect: 0,
   totalQuestions: 0,
-  startStage: "prekg",
+  startStage: "conversational",
   onboarded: false,
 });
 
-const freshCat = (start: Level = "prekg"): CatProgress => ({
+const freshCat = (start: Level = "conversational"): CatProgress => ({
   level: start,
   attempts: 0,
   recent: [],

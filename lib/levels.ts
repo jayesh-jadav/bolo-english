@@ -1,26 +1,39 @@
-// The graded "stage" ladder every learner climbs — from a child who cannot yet
-// read the alphabet, up to a fluent adult speaker. The adaptive engine walks
-// this ladder automatically; learners can also jump to any stage manually.
+// The proficiency ladder every learner climbs — a professional-English track
+// mapped loosely to CEFR (A1 → C2). Built for working professionals: from
+// rebuilding everyday basics up to near-native nuance for interviews and
+// client calls. The adaptive engine walks this ladder automatically; learners
+// can also jump to any stage manually.
 //
 // NOTE: the type is still called `Level` and the array `LEVELS` so the rest of
-// the app (skill engine, pages, lesson API) keeps working unchanged.
+// the app (skill engine, pages, lesson API) keeps working unchanged. Only the
+// stage *values* changed (was a child-grade ladder prekg→fluent).
 
 export type Level =
-  | "prekg"
-  | "jrkg"
-  | "srkg"
-  | "class1"
-  | "everyday"
+  | "foundation"
+  | "elementary"
+  | "conversational"
+  | "professional"
+  | "advanced"
   | "fluent";
 
 export const LEVELS: Level[] = [
-  "prekg",
-  "jrkg",
-  "srkg",
-  "class1",
-  "everyday",
+  "foundation",
+  "elementary",
+  "conversational",
+  "professional",
+  "advanced",
   "fluent",
 ];
+
+/** Rough CEFR band for each stage — shown as a small badge. */
+export const levelCefr: Record<Level, string> = {
+  foundation: "A1",
+  elementary: "A2",
+  conversational: "B1",
+  professional: "B2",
+  advanced: "C1",
+  fluent: "C2",
+};
 
 export function levelIndex(l: Level): number {
   const i = LEVELS.indexOf(l);
@@ -39,50 +52,50 @@ export const isTopLevel = (l: Level) => l === LEVELS[LEVELS.length - 1];
 
 /** Localised labels shown on the stage tabs/badges. */
 export const levelLabel: Record<Level, { en: string; gu: string; hi: string }> = {
-  prekg: { en: "Pre-KG", gu: "પ્રિ-કેજી", hi: "प्री-केजी" },
-  jrkg: { en: "Jr KG", gu: "જૂનિયર કેજી", hi: "जूनियर केजी" },
-  srkg: { en: "Sr KG", gu: "સિનિયર કેજી", hi: "सीनियर केजी" },
-  class1: { en: "Class 1-2", gu: "ધોરણ ૧-૨", hi: "कक्षा 1-2" },
-  everyday: { en: "Everyday", gu: "રોજિંદું", hi: "रोज़मर्रा" },
+  foundation: { en: "Foundation", gu: "પાયો", hi: "बुनियाद" },
+  elementary: { en: "Elementary", gu: "પ્રાથમિક", hi: "प्रारंभिक" },
+  conversational: { en: "Conversational", gu: "વાતચીત", hi: "बातचीत" },
+  professional: { en: "Professional", gu: "વ્યાવસાયિક", hi: "पेशेवर" },
+  advanced: { en: "Advanced", gu: "ઉન્નત", hi: "उन्नत" },
   fluent: { en: "Fluent", gu: "પ્રવાહી", hi: "धाराप्रवाह" },
 };
 
 /** Emoji used as a quick visual cue for each stage. */
 export const levelEmoji: Record<Level, string> = {
-  prekg: "🐣",
-  jrkg: "🌱",
-  srkg: "🌿",
-  class1: "📘",
-  everyday: "🗣️",
-  fluent: "🌳",
+  foundation: "🌱",
+  elementary: "🌿",
+  conversational: "💬",
+  professional: "💼",
+  advanced: "🎯",
+  fluent: "🚀",
 };
 
-/** Who each stage is typically for — shown as a sub-label. */
-export const levelAge: Record<Level, { en: string; gu: string; hi: string }> = {
-  prekg: { en: "First steps", gu: "પ્રથમ પગલાં", hi: "पहले कदम" },
-  jrkg: { en: "Ages 3-4", gu: "૩-૪ વર્ષ", hi: "3-4 साल" },
-  srkg: { en: "Ages 5-6", gu: "૫-૬ વર્ષ", hi: "5-6 साल" },
-  class1: { en: "Ages 6-8", gu: "૬-૮ વર્ષ", hi: "6-8 साल" },
-  everyday: { en: "Teens & adults", gu: "યુવા અને પુખ્ત", hi: "किशोर व वयस्क" },
-  fluent: { en: "Confident speakers", gu: "આત્મવિશ્વાસુ", hi: "आत्मविश्वासी" },
+/** What each stage focuses on — shown as a sub-label (was `levelAge`). */
+export const levelFocus: Record<Level, { en: string; gu: string; hi: string }> = {
+  foundation: { en: "Everyday basics", gu: "રોજિંદી પાયાની વાત", hi: "रोज़मर्रा की बुनियाद" },
+  elementary: { en: "Simple conversations", gu: "સરળ વાતચીત", hi: "सरल बातचीत" },
+  conversational: { en: "Office small talk", gu: "ઓફિસ વાતચીત", hi: "ऑफिस स्मॉल टॉक" },
+  professional: { en: "Meetings & presentations", gu: "મીટિંગ અને પ્રેઝન્ટેશન", hi: "मीटिंग व प्रेज़ेंटेशन" },
+  advanced: { en: "Interviews & client calls", gu: "ઇન્ટરવ્યૂ અને ક્લાયન્ટ કૉલ", hi: "इंटरव्यू व क्लाइंट कॉल" },
+  fluent: { en: "Near-native nuance", gu: "લગભગ મૂળ વક્તા જેવું", hi: "लगभग नेटिव जैसी बारीकी" },
 };
 
 /**
  * Difficulty instructions injected into the lesson-generation prompt so the AI
- * tailors content to the learner's stage — from single alphabet letters up to
- * idioms and complex sentences.
+ * tailors content to the learner's stage — from rebuilding everyday basics up
+ * to nuanced, idiomatic professional English. All stages target a working adult.
  */
 export const levelPrompt: Record<Level, string> = {
-  prekg:
-    "PRE-KG / absolute foundation: the learner cannot read yet. Teach single English ALPHABET letters and the most basic sounds. Set \"en\" to one letter shown as capital + small (e.g. \"A a\"). \"example\" must be a simple 'A for Apple' style line. \"gu\"/\"hi\" should describe the letter's sound in the local script. Keep everything tiny and playful.",
-  jrkg:
-    "JUNIOR KG: very young child just starting words. Teach simple 2-3 letter English words (cat, sun, ball, mom). \"en\" is one short word. Very short 'This is a ___.' style example (3-4 words). No grammar terms.",
-  srkg:
-    "SENIOR KG: child beginning to read. Teach common 3-5 letter words and a few simple two-word phrases (good boy, my book). Short example sentences (4-5 words). Easy and clear.",
-  class1:
-    "CLASS 1-2: early school child. Teach short full sentences and basic everyday words with simple present-tense grammar. Example sentences of 5-7 words. Introduce a few new but common words.",
-  everyday:
-    "EVERYDAY (teen/adult beginner-intermediate): practical conversational English. Teach useful everyday phrases, common verbs and short natural sentences (6-10 words) using simple past/present/future tenses.",
+  foundation:
+    "FOUNDATION (CEFR A1): a working adult rebuilding the basics. Teach high-frequency everyday and simple workplace words and short phrases (greet a colleague, say yes/no politely, basic requests). \"example\" is a short, natural 4-6 word sentence. Keep it practical and confidence-building — never childish.",
+  elementary:
+    "ELEMENTARY (CEFR A2): can handle simple exchanges. Teach common workplace verbs, polite phrases and everyday expressions (ask for help, describe a task, make plans). Example sentences of 6-8 words in simple present/past.",
+  conversational:
+    "CONVERSATIONAL (CEFR B1): comfortable in routine office chat. Teach useful phrases for small talk, standups, quick updates and casual professional conversation. Natural sentences of 8-12 words across present/past/future.",
+  professional:
+    "PROFESSIONAL (CEFR B2): handles meetings and presentations. Teach precise business vocabulary, collocations and phrases for discussing work, giving opinions, agreeing/disagreeing politely and presenting ideas. Sentences of 10-15 words with varied tenses.",
+  advanced:
+    "ADVANCED (CEFR C1): interview- and client-ready. Teach nuanced vocabulary, idioms, phrasal verbs, hedging/diplomatic language and precise professional expressions used in interviews, negotiations and client calls. Rich, natural sentences of 12-18 words.",
   fluent:
-    "FLUENT / advanced: confident speaker. Teach richer vocabulary, common idioms, phrasal verbs and natural full sentences (10-15 words) with varied tenses and expressive words.",
+    "FLUENT (CEFR C2): near-native polish. Teach subtle distinctions, sophisticated idioms, tone control and expressive, concise phrasing a confident senior professional would use. Natural, varied sentences with precise word choice.",
 };

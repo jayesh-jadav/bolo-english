@@ -1,21 +1,28 @@
-# Bolo English 🇬🇧 → 🇮🇳
+# Bolo English 🇮🇳 → 🌐
 
-Learn English from zero — explained in **Gujarati** and **Hindi**. Built for absolute beginners whose native language is Gujarati or Hindi.
+**Professional English for working professionals and software engineers** — explained in **Gujarati** and **Hindi**.
 
-Lessons, quizzes, audio pronunciation, and an AI tutor that explains everything in your own language.
+For people who understand English but want to *speak fluently, write professionally and stop making grammar mistakes* — for meetings, interviews, client calls and daily office communication.
 
 ## Features
 
-- **Lessons** — 6 categories (Greetings, Numbers, Colors, Family, Food, Daily Phrases), ~50 flashcards. Each card shows the English word, its meaning in Gujarati/Hindi script, how to pronounce it written in your script (e.g. `Thank you` → થેંક યુ / थैंक यू), and an example sentence.
-- **Quizzes** — multiple-choice per category, instant feedback, best score saved per category.
-- **Audio** — every English word is spoken aloud via the browser's Web Speech API (no server, free).
-- **AI tutor** — chat in Gujarati or Hindi; ask about any English word, sentence, or grammar point. Streaming answers powered by the Claude API.
-- **Bilingual UI** — toggle ગુજરાતી / हिंदी; the whole interface switches script. Choice is remembered.
-- **Design** — claymorphism, mobile-first, accessible touch targets, reduced-motion aware.
+- **AI Interview Simulator** — role-specific mock interviews (Frontend/React, AI/ML, Backend, Behavioural). The AI interviews you one question at a time, then gives a scorecard (communication, structure, technical, confidence) and a model answer.
+- **Role-play with feedback** — practise real situations (standup, client meeting, HR round, and more) end-to-end. Each finishes with a scorecard: fluency, grammar, relevance, tips and a rewrite of a weak sentence.
+- **AI Coach** — paste any English sentence, get a structured correction (fix → why → new word → practice question). Every mistake is tagged, so an **error radar** shows your recurring weak spots.
+- **Writing Assistant** — paste an email/Slack message and get a natural, professional rewrite in a chosen tone (concise / formal / friendly), with notes on what improved.
+- **Lessons & quizzes** — professional topics (office comms, meetings, interviews, email, presentations, tech English), adaptive to your level.
+- **Speaking practice** — read-aloud with pronunciation, fluency and confidence scores.
+- **Vocabulary builder** — save words anywhere; Leitner spaced repetition moves them into long-term memory.
+- **Gamification** — XP, ranks, day streak (with streak freezes), daily goal and badges.
+- **Bilingual UI** — toggle ગુજરાતી / हिंदी; the whole interface switches. Light/dark themes.
+
+## Proficiency ladder
+
+Learners are placed on a CEFR-style professional ladder: **Foundation (A1) → Elementary (A2) → Conversational (B1) → Professional (B2) → Advanced (C1) → Fluent (C2)**. The adaptive engine moves you up/down automatically.
 
 ## Tech stack
 
-Next.js (App Router) · TypeScript · Tailwind CSS v4 · [Anthropic Claude API](https://platform.claude.com)
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · [Google Gemini](https://ai.google.dev) (Flash models)
 
 ## Getting started
 
@@ -25,32 +32,39 @@ npm run dev
 # open http://localhost:3000
 ```
 
-Lessons, quizzes, and audio work with no setup.
+Lessons, quizzes, speaking scores and audio work with no setup (static fallback content).
 
-### Enable the AI tutor
+### Enable the AI features
 
-The tutor needs a Claude API key:
+The AI Coach, interview simulator, role-play, writing assistant and lesson generation use the Gemini API:
 
 ```bash
-cp .env.local.example .env.local
-# edit .env.local and set ANTHROPIC_API_KEY=sk-ant-...
+# in .env.local
+GEMINI_API_KEY=your-key-here
 ```
 
-Get a key at [platform.claude.com](https://platform.claude.com). Without a key, the tutor shows a friendly "not set up yet" message in Gujarati/Hindi; everything else still works.
+Get a key at [ai.google.dev](https://ai.google.dev). Without a key, AI features show a friendly "not set up yet" message and lessons fall back to built-in content.
 
 ## Project structure
 
 ```
 app/
-  page.tsx                  # home — category grid
-  learn/[category]/page.tsx # flashcard lessons
-  quiz/[category]/page.tsx  # multiple-choice quiz
-  tutor/page.tsx            # AI tutor chat UI
-  api/tutor/route.ts        # streaming Claude endpoint
-components/                 # NavBar, SpeakButton, CategoryIcon, LanguageContext
+  page.tsx                       # dashboard
+  interview/[track]/page.tsx     # AI interview simulator
+  scenarios/[category]/page.tsx  # role-play with scorecard
+  coach/page.tsx                 # AI grammar coach + error radar
+  write/page.tsx                 # writing assistant
+  api/*/route.ts                 # Gemini route handlers
+components/                      # NavBar, contexts, skill + UI components
 lib/
-  lessons.ts                # lesson/word data
-  i18n.ts                   # Gujarati + Hindi UI strings
+  levels.ts        # professional CEFR ladder
+  skill.ts         # adaptive engine
+  gamification.ts  # XP, streak, freezes, badges
+  interview.ts     # interview tracks
+  scenarios.ts     # role-play scenarios
+  corrections.ts   # coach error memory / radar
+  vocab.ts         # spaced repetition
+  i18n.ts          # Gujarati + Hindi UI strings
 ```
 
 ## License

@@ -16,7 +16,7 @@ import {
   type Goal,
   type DailyMinutes,
 } from "@/lib/learner";
-import { levelLabel, levelEmoji, levelAge, type Level } from "@/lib/levels";
+import { levelLabel, levelEmoji, levelFocus, type Level } from "@/lib/levels";
 import { placementQuestions, placementStage, type Placement } from "@/lib/placement";
 
 type Phase = "placement" | "name" | "goal" | "time" | "result";
@@ -216,7 +216,7 @@ export default function StartPage() {
         <p className="font-heading text-3xl font-bold text-primary">
           {stage ? levelLabel[stage][lang] : ""}
         </p>
-        {stage && <p className="mt-1 font-semibold text-ink/60">{levelAge[stage][lang]}</p>}
+        {stage && <p className="mt-1 font-semibold text-ink/60">{levelFocus[stage][lang]}</p>}
         <button
           onClick={() => router.push("/")}
           className="group clay-btn mt-8 w-full bg-cta px-6 py-3 font-bold text-white shadow-clay-green hover:bg-cta-dark"

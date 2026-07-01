@@ -27,6 +27,8 @@ export type GameState = {
   badges: string[];
   /** count of words saved to the vocabulary builder (mirrors lib/vocab) */
   vocab: number;
+  /** streak freezes in hand — auto-spent to survive one missed day */
+  freezes: number;
 };
 
 const KEY = "bolo-game-v1";
@@ -39,6 +41,7 @@ const empty = (): GameState => ({
   days: {},
   badges: [],
   vocab: 0,
+  freezes: 2,
 });
 
 /** Local calendar day as YYYY-MM-DD (not UTC — streaks follow the user's day). */
@@ -190,6 +193,8 @@ export type ActivityResult = {
   newBadges: Badge[];
   /** true if this is the first activity of a new day */
   streakAdvanced: boolean;
+  /** true if a streak freeze was spent to survive a missed day */
+  freezeUsed: boolean;
 };
 
 /**
@@ -202,11 +207,26 @@ export function recordActivity(xp: number): ActivityResult {
   const day = today();
 
   let streakAdvanced = false;
+  let freezeUsed = false;
   if (s.lastDay !== day) {
     streakAdvanced = true;
-    s.streak = s.lastDay && dayBefore(day) === s.lastDay ? s.streak + 1 : 1;
+    const yesterday = dayBefore(day);
+    if (s.lastDay === yesterday || s.lastDay === null) {
+      // active yesterday (or first ever activity) — normal advance
+      s.streak = s.lastDay === yesterday ? s.streak + 1 : 1;
+    } else if (s.lastDay === dayBefore(yesterday) && s.freezes > 0) {
+      // missed exactly one day — spend a freeze to keep the streak alive
+      s.freezes -= 1;
+      s.streak += 1;
+      freezeUsed = true;
+    } else {
+      // missed two or more days (or no freeze) — streak resets
+      s.streak = 1;
+    }
     s.lastDay = day;
     s.longestStreak = Math.max(s.longestStreak, s.streak);
+    // reward consistency: earn a freeze at each 7-day milestone (cap 3)
+    if (s.streak > 0 && s.streak % 7 === 0) s.freezes = Math.min(3, s.freezes + 1);
   }
 
   if (xp > 0) {
@@ -224,7 +244,7 @@ export function recordActivity(xp: number): ActivityResult {
   }
 
   save(s);
-  return { state: s, newBadges, streakAdvanced };
+  return { state: s, newBadges, streakAdvanced, freezeUsed };
 }
 
 /** Keep the vocab counter (used by badges + dashboard) in sync with lib/vocab. */

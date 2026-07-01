@@ -8,22 +8,24 @@ import type { Metadata } from "next";
 export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   name: "Bolo English",
-  title: "Bolo English — Learn English in Gujarati & Hindi",
+  title: "Bolo English — Professional English for Work & Interviews",
   description:
-    "Learn English from zero, explained in Gujarati and Hindi. Free lessons, quizzes, audio pronunciation, real-life role-play and an AI tutor — built for absolute beginners.",
+    "Speak English confidently at work. AI interview simulator, meeting and office role-play with feedback, a writing assistant and a grammar coach — explained in Gujarati and Hindi, built for working professionals and software engineers.",
   locale: "en_IN",
   altLocales: ["gu_IN", "hi_IN"],
   keywords: [
-    "learn English",
+    "professional English",
+    "English for interviews",
+    "spoken English for professionals",
+    "business English",
+    "English for software engineers",
+    "interview preparation English",
+    "English speaking practice",
+    "AI English coach",
     "English in Gujarati",
     "English in Hindi",
     "અંગ્રેજી શીખો",
     "अंग्रेज़ी सीखें",
-    "spoken English",
-    "English for beginners",
-    "English speaking practice",
-    "AI English tutor",
-    "English lessons Gujarati Hindi",
   ],
 };
 

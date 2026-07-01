@@ -2,23 +2,24 @@ import { GoogleGenerativeAI, SchemaType, type Schema } from "@google/generative-
 import { NextRequest } from "next/server";
 import { getCategory } from "@/lib/lessons";
 import { type Level, LEVELS, levelPrompt, levelLabel } from "@/lib/levels";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 
 function asLevel(v: unknown): Level {
   return typeof v === "string" && (LEVELS as string[]).includes(v)
     ? (v as Level)
-    : "prekg";
+    : "conversational";
 }
 
 export const runtime = "nodejs";
 
 // Hints that steer the model toward the right vocabulary for each category.
 const TOPIC_HINTS: Record<string, string> = {
-  greetings: "everyday English greetings, polite words and small social phrases",
-  numbers: "English numbers and simple counting words",
-  colors: "English colour names",
-  family: "English words for family members and relatives",
-  food: "common English words for food, drink and meals",
-  "daily-phrases": "short useful everyday English sentences a beginner would speak",
+  office: "polite, natural office communication phrases — requests, acknowledgements, quick updates and everyday professional small talk",
+  meetings: "English for meetings and daily standups — giving updates, reporting blockers, agreeing/disagreeing politely, summarizing and moving the discussion along",
+  interviews: "English for job interviews — answering common questions, describing experience and strengths, handling behavioural questions and asking the interviewer questions",
+  email: "professional email and workplace chat phrases — openings, closings, follow-ups, sharing attachments and polite requests",
+  presentations: "English for giving presentations and demos — introducing, structuring, transitions, engaging the audience and wrapping up",
+  tech: "practical English vocabulary and phrases software engineers use at work — code review, debugging, architecture, deployments and agile ceremonies",
 };
 
 const itemSchema = {
@@ -43,6 +44,9 @@ const responseSchema = {
 } satisfies Schema;
 
 export async function POST(req: NextRequest) {
+  const rl = rateLimit(`lesson:${clientIp(req)}`, 30);
+  if (!rl.ok) return tooMany(rl.retryAfter);
+
   let body: { slug?: string; count?: number; level?: string };
   try {
     body = await req.json();
@@ -117,9 +121,10 @@ Rules:
       }
     } catch (err) {
       const status = (err as { status?: number })?.status;
-      // On quota/rate-limit, try the next model. Otherwise stop trying.
-      if (status === 429) {
-        console.warn(`lesson: ${modelName} rate-limited, trying next model`);
+      // On rate-limit (429) or transient server errors (5xx, e.g. 503 "high
+      // demand"), try the next model. Otherwise stop and fall back to static.
+      if (status === 429 || (typeof status === "number" && status >= 500)) {
+        console.warn(`lesson: ${modelName} returned ${status}, trying next model`);
         continue;
       }
       console.error("lesson route error:", err);

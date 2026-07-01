@@ -65,7 +65,7 @@ export const goalLabel: Record<Goal, T> = {
   },
   travel: { en: "Travel & daily life", gu: "મુસાફરી અને રોજિંદું", hi: "यात्रा और रोज़मर्रा" },
   school: { en: "School / kids", gu: "શાળા / બાળકો", hi: "स्कूल / बच्चे" },
-  exam: { en: "Exam preparation", gu: "પરીક્ષાની તૈયારી", hi: "परीक्षा की तैयारी" },
+  exam: { en: "Interview preparation", gu: "ઇન્ટરવ્યૂની તૈયારી", hi: "इंटरव्यू की तैयारी" },
 };
 
 export const goalEmoji: Record<Goal, string> = {
@@ -76,7 +76,7 @@ export const goalEmoji: Record<Goal, string> = {
   exam: "📝",
 };
 
-export const GOALS: Goal[] = ["speak", "work", "travel", "school", "exam"];
+export const GOALS: Goal[] = ["work", "speak", "exam", "travel"];
 export const TIME_OPTIONS: DailyMinutes[] = [5, 10, 15, 30];
 
 /** A short, localised greeting for the dashboard header. */

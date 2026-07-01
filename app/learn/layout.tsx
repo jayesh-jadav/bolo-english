@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "English Lessons",
   description:
-    "Learn English vocabulary across six topics — greetings, numbers, colours, family, food and daily phrases — with flashcards, audio pronunciation and quizzes, explained in Gujarati and Hindi.",
+    "Practise professional English across six workplace topics — office communication, meetings, interviews, email, presentations and tech English — with flashcards, audio and quizzes, explained in Gujarati and Hindi.",
   path: "/learn",
 });
 

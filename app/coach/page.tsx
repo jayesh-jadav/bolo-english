@@ -1,11 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ui } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageContext";
 import type { WordItem } from "@/lib/lessons";
 import { recordActivity } from "@/lib/gamification";
+import {
+  saveCorrection,
+  topErrorTags,
+  asErrorTag,
+  ERROR_LABELS,
+  type ErrorTag,
+} from "@/lib/corrections";
 import SpeakButton from "@/components/SpeakButton";
 import SaveWordButton from "@/components/SaveWordButton";
 
@@ -16,6 +23,7 @@ type CoachResult = {
   word: string;
   wordMeaning: string;
   followUp: string;
+  errorTag?: string;
 };
 
 /** AI Coach: type an English sentence, get a structured correction + new word. */
@@ -27,6 +35,9 @@ export default function CoachPage() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<CoachResult | null>(null);
   const [error, setError] = useState(false);
+  const [radar, setRadar] = useState<{ tag: ErrorTag; count: number }[]>([]);
+
+  useEffect(() => setRadar(topErrorTags(3)), []);
 
   const check = async () => {
     const text = input.trim();
@@ -43,6 +54,15 @@ export default function CoachPage() {
       if (!res.ok) throw new Error();
       const data = (await res.json()) as CoachResult;
       setResult(data);
+      if (!data.isCorrect) {
+        saveCorrection({
+          original: text,
+          corrected: data.corrected,
+          explanation: data.explanation,
+          tag: asErrorTag(data.errorTag),
+        });
+        setRadar(topErrorTags(3));
+      }
       recordActivity(6); // reward for practising with the coach
     } catch {
       setError(true);
@@ -87,6 +107,23 @@ export default function CoachPage() {
           {busy ? t.thinking : t.check}
         </button>
       </form>
+
+      {radar.length > 0 && (
+        <div className="clay-card mt-4 p-4">
+          <p className="text-sm font-bold uppercase tracking-wide text-ink/50">📡 {t.errorRadarTitle}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {radar.map((r) => (
+              <span
+                key={r.tag}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft/20 px-3 py-1 text-sm font-bold text-primary"
+              >
+                {ERROR_LABELS[r.tag][lang]}
+                <span className="rounded-full bg-primary/15 px-1.5 text-xs">{r.count}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {error && (
         <p className="mt-4 rounded-2xl bg-red-50 p-4 font-semibold text-red-600">{t.coachError}</p>

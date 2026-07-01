@@ -120,6 +120,7 @@ type UIStrings = {
   coachError: string;
   saveWord: string;
   savedWord: string;
+  errorRadarTitle: string;
   // scenarios
   scenariosTitle: string;
   scenariosIntro: string;
@@ -128,6 +129,53 @@ type UIStrings = {
   youLabel: string;
   finishPractice: string;
   practiceComplete: string;
+  grammarLabel: string;
+  relevanceLabel: string;
+  scorecardTitle: string;
+  scorecardTips: string;
+  scorecardRewrite: string;
+  scoring: string;
+  // interview simulator
+  interviewTitle: string;
+  interviewIntro: string;
+  interviewFocus: string;
+  startInterview: string;
+  endInterview: string;
+  communicationLabel: string;
+  structureLabel: string;
+  technicalLabel: string;
+  verdictLabel: string;
+  strengthsLabel: string;
+  improvementsLabel: string;
+  modelAnswerLabel: string;
+  // writing assistant
+  writeTitle: string;
+  writeIntro: string;
+  writePlaceholder2: string;
+  toneLabel: string;
+  toneConcise: string;
+  toneFormal: string;
+  toneFriendly: string;
+  improveBtn: string;
+  rewriteLabel: string;
+  changesLabel: string;
+  copyBtn: string;
+  copiedBtn: string;
+  // auth / accounts
+  authLogIn: string;
+  authSignUp: string;
+  authLogOut: string;
+  authEmail: string;
+  authPassword: string;
+  authContinueGoogle: string;
+  authOrEmail: string;
+  authNeedAccount: string;
+  authHaveAccount: string;
+  authCheckEmail: string;
+  authError: string;
+  authNotConfigured: string;
+  authSubtitle: string;
+  authAccount: string;
   // daily
   dailyTitle: string;
   dailyIntro: string;
@@ -287,6 +335,7 @@ export const ui: Record<Lang, UIStrings> = {
     coachError: "અત્યારે કોચ ઉપલબ્ધ નથી. થોડી વાર પછી પ્રયત્ન કરો.",
     saveWord: "શબ્દ સાચવો",
     savedWord: "સાચવ્યું ✓",
+    errorRadarTitle: "તમારી વારંવારની ભૂલો",
     scenariosTitle: "રોલ-પ્લે અભ્યાસ",
     scenariosIntro: "વાસ્તવિક પરિસ્થિતિમાં અંગ્રેજી બોલવાનો અભ્યાસ કરો.",
     yourGoal: "તમારું લક્ષ્ય",
@@ -294,6 +343,50 @@ export const ui: Record<Lang, UIStrings> = {
     youLabel: "તમે",
     finishPractice: "પૂર્ણ કરો (+XP)",
     practiceComplete: "સરસ અભ્યાસ! 🎉",
+    grammarLabel: "વ્યાકરણ",
+    relevanceLabel: "સુસંગતતા",
+    scorecardTitle: "તમારું સ્કોરકાર્ડ",
+    scorecardTips: "સુધારવા માટે",
+    scorecardRewrite: "આમ કહો તો વધુ સારું",
+    scoring: "તમારા જવાબોનું મૂલ્યાંકન થઈ રહ્યું છે...",
+    interviewTitle: "ઇન્ટરવ્યૂ સિમ્યુલેટર",
+    interviewIntro: "AI ઇન્ટરવ્યૂઅર સાથે મોક ઇન્ટરવ્યૂ આપો — અંતે સ્કોરકાર્ડ અને મોડેલ જવાબ મેળવો.",
+    interviewFocus: "ધ્યાન",
+    startInterview: "ઇન્ટરવ્યૂ શરૂ કરો",
+    endInterview: "ઇન્ટરવ્યૂ પૂરું કરો",
+    communicationLabel: "કમ્યુનિકેશન",
+    structureLabel: "રચના",
+    technicalLabel: "ટેકનિકલ",
+    verdictLabel: "ચુકાદો",
+    strengthsLabel: "ખૂબીઓ",
+    improvementsLabel: "સુધારો",
+    modelAnswerLabel: "મોડેલ જવાબ",
+    writeTitle: "લેખન સહાયક",
+    writeIntro: "તમારો ઈમેલ કે Slack સંદેશ પેસ્ટ કરો — હું તેને વ્યાવસાયિક અંગ્રેજીમાં ફરીથી લખી આપીશ.",
+    writePlaceholder2: "દા.ત. i cant come office today i am not feeling well",
+    toneLabel: "ટોન",
+    toneConcise: "સંક્ષિપ્ત",
+    toneFormal: "ઔપચારિક",
+    toneFriendly: "મૈત્રીપૂર્ણ",
+    improveBtn: "સુધારો",
+    rewriteLabel: "સુધારેલો સંદેશ",
+    changesLabel: "શું બદલ્યું",
+    copyBtn: "કૉપિ કરો",
+    copiedBtn: "કૉપિ થયું ✓",
+    authLogIn: "લોગિન",
+    authSignUp: "એકાઉન્ટ બનાવો",
+    authLogOut: "લોગ આઉટ",
+    authEmail: "ઈમેલ",
+    authPassword: "પાસવર્ડ",
+    authContinueGoogle: "Google થી ચાલુ રાખો",
+    authOrEmail: "અથવા ઈમેલથી",
+    authNeedAccount: "નવા છો? એકાઉન્ટ બનાવો",
+    authHaveAccount: "પહેલેથી એકાઉન્ટ છે? લોગિન કરો",
+    authCheckEmail: "તમારું ઈમેલ તપાસો — પુષ્ટિ લિંક મોકલી છે.",
+    authError: "કંઈક ખોટું થયું. ફરી પ્રયત્ન કરો.",
+    authNotConfigured: "ક્લાઉડ એકાઉન્ટ હજી સેટ નથી. પ્રગતિ આ બ્રાઉઝરમાં સાચવાય છે.",
+    authSubtitle: "તમારી પ્રગતિ સાચવો અને બધા ડિવાઇસ પર સિંક કરો.",
+    authAccount: "એકાઉન્ટ",
     dailyTitle: "આજનો પડકાર",
     dailyIntro: "આજે થોડી મિનિટ — તમારી સ્ટ્રીક જાળવો અને XP કમાવો.",
     dailyDone: "આજનો પડકાર પૂર્ણ! 🎉",
@@ -446,6 +539,7 @@ export const ui: Record<Lang, UIStrings> = {
     coachError: "अभी कोच उपलब्ध नहीं है। थोड़ी देर बाद कोशिश करें।",
     saveWord: "शब्द सहेजें",
     savedWord: "सहेजा ✓",
+    errorRadarTitle: "आपकी बार-बार होने वाली गलतियाँ",
     scenariosTitle: "रोल-प्ले अभ्यास",
     scenariosIntro: "असली परिस्थिति में अंग्रेज़ी बोलने का अभ्यास करें।",
     yourGoal: "आपका लक्ष्य",
@@ -453,6 +547,50 @@ export const ui: Record<Lang, UIStrings> = {
     youLabel: "आप",
     finishPractice: "पूरा करें (+XP)",
     practiceComplete: "बढ़िया अभ्यास! 🎉",
+    grammarLabel: "व्याकरण",
+    relevanceLabel: "प्रासंगिकता",
+    scorecardTitle: "आपका स्कोरकार्ड",
+    scorecardTips: "सुधार के लिए",
+    scorecardRewrite: "ऐसे कहें तो बेहतर",
+    scoring: "आपके जवाबों का मूल्यांकन हो रहा है...",
+    interviewTitle: "इंटरव्यू सिम्युलेटर",
+    interviewIntro: "AI इंटरव्यूअर के साथ मॉक इंटरव्यू दें — अंत में स्कोरकार्ड और मॉडल जवाब पाएं।",
+    interviewFocus: "फ़ोकस",
+    startInterview: "इंटरव्यू शुरू करें",
+    endInterview: "इंटरव्यू खत्म करें",
+    communicationLabel: "कम्युनिकेशन",
+    structureLabel: "संरचना",
+    technicalLabel: "टेक्निकल",
+    verdictLabel: "फ़ैसला",
+    strengthsLabel: "ताक़त",
+    improvementsLabel: "सुधार",
+    modelAnswerLabel: "मॉडल जवाब",
+    writeTitle: "लेखन सहायक",
+    writeIntro: "अपना ईमेल या Slack संदेश पेस्ट करें — मैं उसे पेशेवर अंग्रेज़ी में दोबारा लिख दूँगा।",
+    writePlaceholder2: "जैसे: i cant come office today i am not feeling well",
+    toneLabel: "टोन",
+    toneConcise: "संक्षिप्त",
+    toneFormal: "औपचारिक",
+    toneFriendly: "मित्रवत",
+    improveBtn: "बेहतर करें",
+    rewriteLabel: "बेहतर संदेश",
+    changesLabel: "क्या बदला",
+    copyBtn: "कॉपी करें",
+    copiedBtn: "कॉपी हुआ ✓",
+    authLogIn: "लॉगिन",
+    authSignUp: "अकाउंट बनाएं",
+    authLogOut: "लॉग आउट",
+    authEmail: "ईमेल",
+    authPassword: "पासवर्ड",
+    authContinueGoogle: "Google से जारी रखें",
+    authOrEmail: "या ईमेल से",
+    authNeedAccount: "नए हैं? अकाउंट बनाएं",
+    authHaveAccount: "पहले से अकाउंट है? लॉगिन करें",
+    authCheckEmail: "अपना ईमेल जांचें — पुष्टि लिंक भेजा है।",
+    authError: "कुछ गलत हुआ। फिर से कोशिश करें।",
+    authNotConfigured: "क्लाउड अकाउंट अभी सेट नहीं है। प्रगति इसी ब्राउज़र में सहेजी जाती है।",
+    authSubtitle: "अपनी प्रगति सहेजें और सभी डिवाइस पर सिंक करें।",
+    authAccount: "अकाउंट",
     dailyTitle: "आज की चुनौती",
     dailyIntro: "आज कुछ मिनट — अपनी स्ट्रीक बनाए रखें और XP कमाएं।",
     dailyDone: "आज की चुनौती पूरी! 🎉",

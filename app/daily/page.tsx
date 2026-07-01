@@ -31,7 +31,7 @@ export default function DailyPage() {
   const [mounted, setMounted] = useState(false);
   const [done, setDone] = useState(false);
   const [slug, setSlug] = useState<string | null>(null);
-  const [level, setLevel] = useState<Level>("prekg");
+  const [level, setLevel] = useState<Level>("conversational");
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);

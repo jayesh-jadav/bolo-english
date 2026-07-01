@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { useTheme } from "./ThemeContext";
+import { useAuth } from "./AuthContext";
 import { ui } from "@/lib/i18n";
 import Logo from "./Logo";
 
 export default function NavBar() {
   const { lang, setLang } = useLanguage();
   const { theme, toggle } = useTheme();
+  const { user, configured, signOut } = useAuth();
   const t = ui[lang];
   const pathname = usePathname();
 
@@ -77,6 +79,24 @@ export default function NavBar() {
           >
             {theme === "dark" ? "☀️" : "🌙"}
           </button>
+
+          {configured && user ? (
+            <button
+              onClick={signOut}
+              title={user.email ?? undefined}
+              aria-label={t.authLogOut}
+              className="clay-btn ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white hover:bg-primary/90"
+            >
+              {(user.email?.[0] ?? "•").toUpperCase()}
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              className="clay-btn ml-1 bg-card px-3 py-1.5 text-sm font-bold text-ink hover:bg-primary-soft/20"
+            >
+              {t.authLogIn}
+            </Link>
+          )}
         </div>
       </nav>
     </header>

@@ -1,7 +1,8 @@
 # Bolo English — Product & Architecture
 
-An AI-powered English learning **system** for Gujarati / Hindi speakers. The goal
-is daily engagement and real improvement in speaking, grammar, vocabulary and
+An AI-powered **professional English** system for working professionals and
+software engineers who speak Gujarati / Hindi. The goal is daily engagement and
+real improvement in speaking, professional writing, grammar and interview
 confidence — not a one-off grammar chatbot. Everything is explained in the
 learner's native language; English content stays in English.
 
@@ -11,8 +12,10 @@ learner's native language; English content stays in English.
 |---|---|---|
 | **Dashboard** | `/` | One glance at streak, daily goal, XP/rank and what to do next. The home that pulls users back daily. |
 | **Daily Challenge** | `/daily` | A single bite-sized task → the main streak driver and reason to open the app. |
-| **AI Coach** | `/coach` | Structured grammar correction (fix → explain → new word → practice question). The teaching loop a chatbot doesn't give. |
-| **Role-play Scenarios** | `/scenarios` | Practise whole real situations (interview, restaurant, airport…) end-to-end. Builds confidence, not just words. |
+| **Interview Simulator** | `/interview` | Role-specific mock interviews (Frontend/React, AI/ML, Backend, Behavioural) → scorecard + model answers. The hero feature for interview prep. |
+| **AI Coach** | `/coach` | Structured grammar correction (fix → explain → new word → practice) + an **error radar** of your recurring mistakes. |
+| **Writing Assistant** | `/write` | Rewrite work emails / Slack into professional English by tone, with notes on what changed. |
+| **Role-play Scenarios** | `/scenarios` | Practise whole real situations end-to-end, then get a **scorecard** (fluency/grammar/relevance) + a rewrite. |
 | **Lessons** | `/learn` | Adaptive flashcards in 4 skills (read/listen/speak/write) + quizzes, per topic. |
 | **Speaking Practice** | `/speaking` | Read-aloud with pronunciation / fluency / confidence scoring. |
 | **Vocabulary Builder** | `/vocab` | Save words anywhere; Leitner spaced repetition moves them into long-term memory. |
@@ -72,10 +75,12 @@ intervals (days): `[1, 2, 4, 8, 16]`. Due cards resurface weakest-first.
   ```
 
 ## 9. MVP roadmap
-**Phase 1 (30 days) — habit loop** ✅ shipped here
-Dashboard, daily challenge, gamification (XP/streak/goal/badges), AI coach,
-role-play scenarios, vocabulary builder, speaking scores, progress, richer
-onboarding.
+**Phase 1 — professional platform** ✅ shipped here
+Professional CEFR ladder + onboarding, dashboard, daily challenge, gamification
+(XP/rank/streak + streak-freeze/goal/badges), AI coach with error radar,
+interview simulator (+ scorecard & model answers), writing assistant, role-play
+scenarios with scorecards, vocabulary builder, speaking scores, progress,
+professional lesson content, API rate limiting.
 
 **Phase 2 (60 days) — accounts & depth**
 Supabase auth + sync (migrate localStorage → Postgres), coach "remembers past

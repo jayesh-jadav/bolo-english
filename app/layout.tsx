@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { LevelProvider } from "@/components/LevelContext";
 import { ThemeProvider } from "@/components/ThemeContext";
+import { AuthProvider } from "@/components/AuthContext";
 import NavBar from "@/components/NavBar";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/seo";
@@ -100,10 +101,12 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <LanguageProvider>
-            <LevelProvider>
-              <NavBar />
-              <main className="mx-auto max-w-5xl px-4 pb-16 pt-24">{children}</main>
-            </LevelProvider>
+            <AuthProvider>
+              <LevelProvider>
+                <NavBar />
+                <main className="mx-auto max-w-5xl px-4 pb-16 pt-24">{children}</main>
+              </LevelProvider>
+            </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>
